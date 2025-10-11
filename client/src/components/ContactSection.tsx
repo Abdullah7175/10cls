@@ -132,7 +132,8 @@ export function ContactSection() {
                       <FormControl>
                         <Input 
                           placeholder="Your Company" 
-                          {...field} 
+                          {...field}
+                          value={field.value || ''}
                           className="font-mono"
                           data-testid="input-company"
                         />
