@@ -7,25 +7,25 @@ const team = [
   {
     name: 'Qutub Ali Khan',
     role: 'CEO & Founder',
-    initials: 'AM',
+    initials: 'QK',
     bio: 'Visionary leader with 15+ years in software architecture and business strategy.',
   },
   {
     name: 'Abdullah Anis',
     role: 'CTO',
-    initials: 'SC',
+    initials: 'AA',
     bio: 'Full-stack expert specializing in scalable cloud architectures and AI integration.',
   },
   {
     name: 'Wasif Adeel',
     role: 'Lead Designer',
-    initials: 'MJ',
+    initials: 'WA',
     bio: 'Award-winning UI/UX designer passionate about creating delightful user experiences.',
   },
   {
     name: 'Dawood Rehman',
     role: 'Senior AI/ML',
-    initials: 'ER',
+    initials: 'DR',
     bio: 'Machine learning researcher with expertise in deep learning and NLP systems.',
   },
   {
@@ -43,7 +43,7 @@ const team = [
   {
     name: 'Afzaal Ur Rehman',
     role: 'Security Engineer',
-    initials: 'JT',
+    initials: 'AR',
     bio: 'Cybersecurity specialist ensuring enterprise-grade protection and compliance.',
   },
   {
