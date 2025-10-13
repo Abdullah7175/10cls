@@ -1,10 +1,26 @@
 import { Github, Linkedin, Twitter, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Link } from 'wouter';
+import { Link, useLocation } from 'wouter';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
+  const [location] = useLocation();
+
+  const handleNavigation = (href: string) => {
+    if (href.startsWith('#')) {
+      if (location === '/') {
+        // If we're on the home page, scroll to section
+        const element = document.getElementById(href.substring(1));
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      } else {
+        // If we're on another page, navigate to home with hash
+        window.location.href = `/${href}`;
+      }
+    }
+  };
 
   const footerLinks = {
     Company: [
@@ -38,9 +54,11 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 mb-12">
           <div className="lg:col-span-2">
-            <div className="font-mono text-2xl font-bold text-primary mb-4">
-              {'<10cls/>'}
-            </div>
+            <Link href="/">
+              <div className="font-mono text-2xl font-bold text-primary mb-4 hover:text-primary/80 transition-colors cursor-pointer">
+                {'<10cls/>'}
+              </div>
+            </Link>
             <p className="text-sm text-muted-foreground mb-6 max-w-sm">
               Building the future with innovative software solutions. Transform your business with cutting-edge technology.
             </p>
@@ -77,13 +95,13 @@ export function Footer() {
                         {link.label}
                       </Link>
                     ) : (
-                      <a
-                        href={link.href}
-                        className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                      <button
+                        onClick={() => handleNavigation(link.href)}
+                        className="text-sm text-muted-foreground hover:text-primary transition-colors text-left"
                         data-testid={`link-footer-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
                       >
                         {link.label}
-                      </a>
+                      </button>
                     )}
                   </li>
                 ))}
