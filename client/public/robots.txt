@@ -13,10 +13,8 @@ Disallow: /api/
 Disallow: /_next/
 Disallow: /static/
 
-# Allow important pages
-Allow: /
-Allow: /about
-Allow: /services
-Allow: /products
-Allow: /team
-Allow: /contact
+# Allow all important pages and legal pages
+Allow: /terms
+Allow: /privacy
+Allow: /cookies
+Allow: /gdpr
