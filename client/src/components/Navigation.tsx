@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useLocation, Link } from 'wouter';
 
 export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [location] = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -19,6 +21,16 @@ export function Navigation() {
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
       setIsMobileMenuOpen(false);
+    }
+  };
+
+  const handleNavigation = (id: string) => {
+    if (location === '/') {
+      // If we're on the home page, scroll to section
+      scrollToSection(id);
+    } else {
+      // If we're on another page, navigate to home with hash
+      window.location.href = `/#${id}`;
     }
   };
 
@@ -39,20 +51,21 @@ export function Navigation() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <button
-            onClick={() => scrollToSection('home')}
-            className="font-mono text-2xl font-bold text-primary hover-elevate active-elevate-2 px-3 py-1 rounded-md transition-all"
-            data-testid="link-home"
-          >
-            {'<10cls/>'}
-          </button>
+          <Link href="/">
+            <button
+              className="font-mono text-2xl font-bold text-primary hover-elevate active-elevate-2 px-3 py-1 rounded-md transition-all"
+              data-testid="link-home"
+            >
+              {'<10cls/>'}
+            </button>
+          </Link>
 
           <div className="hidden md:flex items-center gap-1">
             {navItems.map((item) => (
               <Button
                 key={item.id}
                 variant="ghost"
-                onClick={() => scrollToSection(item.id)}
+                onClick={() => handleNavigation(item.id)}
                 className="font-mono"
                 data-testid={`link-${item.id}`}
               >
@@ -80,7 +93,7 @@ export function Navigation() {
               <Button
                 key={item.id}
                 variant="ghost"
-                onClick={() => scrollToSection(item.id)}
+                onClick={() => handleNavigation(item.id)}
                 className="w-full justify-start font-mono"
                 data-testid={`mobile-link-${item.id}`}
               >
