@@ -19,16 +19,28 @@ const team = [
     bio: 'Chief Technology Officer overseeing all technical operations and strategic technology decisions.',
   },
   {
-    name: 'Rameez Rohra',
-    role: 'COO',
+    name: 'Afzaal Rahman',
+    role: 'Chief Security Officer',
     initials: 'RG',
-    bio: 'Chief Operating Officer managing daily operations and ensuring organizational efficiency.',
+    bio: 'Chief Security Officer managing Security operations.',
   },
   {
-    name: 'Danial Khan',
-    role: 'CFO',
-    initials: 'DK',
-    bio: 'Chief Financial Officer responsible for financial planning, risk management, and growth strategy.',
+    name: 'Dawood Rehman',
+    role: 'AI Engineer',
+    initials: 'DR',
+    bio: 'AI specialist focused on developing intelligent systems, optimizing neural networks, and applying machine learning to solve real-world business challenges.',
+  },
+  {
+    name: 'Asfar Riaz',
+    role: 'Developer',
+    initials: 'AR',
+    bio: 'Full-stack developer with expertise in building high-performance applications and ensuring seamless integration across frontend and backend systems.',
+  },
+  {
+    name: 'Mohsin',
+    role: 'Developer',
+    initials: 'M',
+    bio: 'Passionate software engineer skilled in modern web technologies, dedicated to crafting scalable, maintainable, and efficient solutions.',
   },
 ];
 
