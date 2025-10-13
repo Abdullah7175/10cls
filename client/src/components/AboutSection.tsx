@@ -35,13 +35,25 @@ export function AboutSection() {
             </span>
           </div>
           <h2 className="font-mono text-4xl sm:text-5xl font-bold text-foreground mb-4">
-            Who We Are
+            Leading IT & Software House in Pakistan
           </h2>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            10cls is a forward-thinking software house dedicated to building exceptional digital experiences. 
-            With a team of passionate developers, designers, and strategists, we transform complex challenges 
-            into elegant software solutions.
-          </p>
+          <div className="text-lg text-muted-foreground max-w-4xl mx-auto leading-relaxed space-y-4">
+            <p>
+              <strong className="text-foreground">10cls</strong> is a Karachi-based IT and software company specializing in 
+              <strong className="text-foreground"> custom software solutions</strong>, 
+              <strong className="text-foreground"> web development</strong>, 
+              <strong className="text-foreground"> mobile app development</strong>, 
+              <strong className="text-foreground"> AI & ML solutions</strong>, 
+              <strong className="text-foreground"> n8n automation</strong>, and 
+              <strong className="text-foreground"> digital transformation</strong> for enterprises across Pakistan and beyond.
+            </p>
+            <p>
+              As a premier <strong className="text-foreground">software house in Pakistan</strong>, we deliver comprehensive 
+              <strong className="text-foreground"> IT consulting services</strong> and cutting-edge 
+              <strong className="text-foreground"> software development solutions</strong>. Our team of expert developers, 
+              designers, and IT consultants work together to create innovative technology solutions that drive business growth.
+            </p>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
@@ -67,6 +79,25 @@ export function AboutSection() {
               </div>
             </Card>
           ))}
+        </div>
+
+        <div className="mb-16 text-center">
+          <div className="max-w-4xl mx-auto">
+            <h3 className="font-mono text-2xl font-semibold text-foreground mb-6">
+              Trusted by Leading Organizations
+            </h3>
+            <p className="text-lg text-muted-foreground leading-relaxed mb-6">
+              Our <strong className="text-foreground">software development company</strong> has successfully delivered projects for 
+              <strong className="text-foreground"> Karachi Water & Sewerage Corporation (KW&SC)</strong> and other leading organizations. 
+              We specialize in creating robust, scalable solutions that meet enterprise-level requirements.
+            </p>
+            <p className="text-base text-muted-foreground leading-relaxed">
+              As a leading <strong className="text-foreground">IT company in Karachi</strong>, we combine technical expertise with 
+              business acumen to deliver solutions that not only meet your current needs but also scale with your growth. 
+              Our commitment to quality, innovation, and customer satisfaction makes us the preferred choice for 
+              <strong className="text-foreground"> software development in Pakistan</strong>.
+            </p>
+          </div>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">

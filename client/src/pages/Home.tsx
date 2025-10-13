@@ -9,7 +9,6 @@ import { PortfolioSection } from '@/components/PortfolioSection';
 import { TeamSection } from '@/components/TeamSection';
 import { TechStackSection } from '@/components/TechStackSection';
 import { TestimonialsSection } from '@/components/TestimonialsSection';
-import { SEOContentSection } from '@/components/SEOContentSection';
 import { ContactSection } from '@/components/ContactSection';
 import { Footer } from '@/components/Footer';
 
@@ -29,7 +28,6 @@ export default function Home() {
         <TeamSection />
         <TechStackSection />
         <TestimonialsSection />
-        <SEOContentSection />
         <ContactSection />
         <Footer />
       </div>

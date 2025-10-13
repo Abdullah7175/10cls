@@ -72,9 +72,13 @@ export function ServicesSection() {
           <h2 className="font-mono text-4xl sm:text-5xl font-bold text-foreground mb-4">
             What We Do Best
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Comprehensive IT and software solutions tailored to your business needs
-          </p>
+          <div className="text-lg text-muted-foreground max-w-4xl mx-auto space-y-4">
+            <p>
+              Comprehensive IT and software solutions tailored to your business needs. We offer end-to-end 
+              <strong className="text-foreground"> software development services</strong> including custom applications, 
+              web development, mobile apps, AI/ML solutions, n8n automation, and IT consulting.
+            </p>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -99,6 +103,31 @@ export function ServicesSection() {
               </p>
             </Card>
           ))}
+        </div>
+
+        <div className="mt-16 text-center">
+          <div className="max-w-4xl mx-auto">
+            <h3 className="font-mono text-2xl font-semibold text-foreground mb-6">
+              Comprehensive Software Development Services
+            </h3>
+            <div className="text-base text-muted-foreground leading-relaxed space-y-4">
+              <p>
+                Our <strong className="text-foreground">custom software development</strong> services use modern frameworks like Laravel and React 
+                to create tailored business applications. We deliver <strong className="text-foreground">responsive web development</strong> 
+                solutions with optimal performance and <strong className="text-foreground">mobile app development</strong> for iOS and Android platforms.
+              </p>
+              <p>
+                Our <strong className="text-foreground">AI & Machine Learning</strong> solutions provide intelligent automation systems and data-driven insights. 
+                <strong className="text-foreground"> n8n workflow automation</strong> streamlines business processes, while our 
+                <strong className="text-foreground"> Research & Development</strong> initiatives explore emerging technologies and prototype innovative solutions.
+              </p>
+              <p>
+                Complete your digital transformation with our <strong className="text-foreground">IT consulting services</strong>, 
+                offering strategic technology guidance, infrastructure planning, and system integration to ensure your business 
+                stays competitive in the digital landscape.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
