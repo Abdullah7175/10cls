@@ -5,26 +5,26 @@ import { Button } from '@/components/ui/button';
 
 const team = [
   {
-    name: 'Alex Morgan',
+    name: 'Qutub Ali Khan',
     role: 'CEO & Founder',
     initials: 'AM',
     bio: 'Visionary leader with 15+ years in software architecture and business strategy.',
   },
   {
-    name: 'Sarah Chen',
+    name: 'Abdullah Anis',
     role: 'CTO',
     initials: 'SC',
     bio: 'Full-stack expert specializing in scalable cloud architectures and AI integration.',
   },
   {
-    name: 'Michael Johnson',
+    name: 'Wasif Adeel',
     role: 'Lead Designer',
     initials: 'MJ',
     bio: 'Award-winning UI/UX designer passionate about creating delightful user experiences.',
   },
   {
-    name: 'Emily Rodriguez',
-    role: 'Head of AI/ML',
+    name: 'Dawood Rehman',
+    role: 'Senior AI/ML',
     initials: 'ER',
     bio: 'Machine learning researcher with expertise in deep learning and NLP systems.',
   },
@@ -41,7 +41,7 @@ const team = [
     bio: 'Cross-platform mobile expert delivering high-performance native experiences.',
   },
   {
-    name: 'James Taylor',
+    name: 'Afzaal Ur Rehman',
     role: 'Security Engineer',
     initials: 'JT',
     bio: 'Cybersecurity specialist ensuring enterprise-grade protection and compliance.',

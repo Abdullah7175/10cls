@@ -92,7 +92,7 @@ export function ContactSection() {
                       <FormLabel className="font-mono">Name *</FormLabel>
                       <FormControl>
                         <Input 
-                          placeholder="John Doe" 
+                          placeholder="Name" 
                           {...field} 
                           className="font-mono"
                           data-testid="input-name"
@@ -112,7 +112,7 @@ export function ContactSection() {
                       <FormControl>
                         <Input 
                           type="email"
-                          placeholder="john@example.com" 
+                          placeholder="abc@example.com" 
                           {...field} 
                           className="font-mono"
                           data-testid="input-email"
@@ -184,11 +184,11 @@ export function ContactSection() {
                   <h3 className="font-mono text-lg font-semibold mb-1 text-foreground">Email</h3>
                   <p className="text-sm text-muted-foreground mb-2">Send us an email anytime</p>
                   <a 
-                    href="mailto:hello@10cls.com" 
+                    href="mailto:info@10cls-corp.com" 
                     className="text-sm text-primary hover:underline font-mono"
                     data-testid="link-email"
                   >
-                    hello@10cls.com
+                    info@10cls-corp.com
                   </a>
                 </div>
               </div>
@@ -203,11 +203,11 @@ export function ContactSection() {
                   <h3 className="font-mono text-lg font-semibold mb-1 text-foreground">Phone</h3>
                   <p className="text-sm text-muted-foreground mb-2">Mon-Fri 9AM-6PM EST</p>
                   <a 
-                    href="tel:+1234567890" 
+                    href="tel:021-34330889" 
                     className="text-sm text-primary hover:underline font-mono"
                     data-testid="link-phone"
                   >
-                    +1 (234) 567-890
+                    +92 (021) 3-433-0889
                   </a>
                 </div>
               </div>
@@ -222,8 +222,8 @@ export function ContactSection() {
                   <h3 className="font-mono text-lg font-semibold mb-1 text-foreground">Office</h3>
                   <p className="text-sm text-muted-foreground mb-2">Visit our headquarters</p>
                   <p className="text-sm text-foreground font-mono">
-                    123 Tech Street, Suite 100<br />
-                    San Francisco, CA 94105
+                    Kavish Crown Plaza, Suite 201<br />
+                    Karachi, PK.
                   </p>
                 </div>
               </div>
