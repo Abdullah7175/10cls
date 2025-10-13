@@ -21,8 +21,8 @@ const products = [
   },
   {
     icon: Video,
-    name: 'Video Archiving Portal (VAP)',
-    tagline: 'Centralized Surveillance Video Storage & Playback',
+    name: 'Contractual Works Video Archiving Portal (CWVAP)',
+    tagline: 'Centralized Video Storage & Playback for Contractual Works',
     description: 'A powerful React (Next.js) and PostgreSQL-based solution for video archiving and retrieval. Designed to handle high-definition surveillance footage securely and efficiently.',
     features: ['Scalable cloud storage', 'Secure video playback', 'Metadata tagging and search', 'Role-based access management'],
     color: 'from-chart-3/20 to-chart-3/5',
@@ -42,6 +42,19 @@ const products = [
     description: 'A dynamic and secure healthcare CMS designed for hospitals and health organizations. Built using React and PostgreSQL, it ensures seamless management of digital health content with data privacy in focus.',
     features: ['Content creation and publishing tools', 'Data visualization dashboards', 'Secure API for integration', 'HIPAA-compliant design'],
     color: 'from-accent/20 to-accent/5',
+  },
+  {
+    icon: FileText,
+    name: 'Universal Medical Records',
+    tagline: 'A Unified Patient Record Platform',
+    description: 'A comprehensive digital platform that centralizes patient records across hospitals and clinics. Built with Next.js and PostgreSQL, it enables healthcare providers to access, share, and update medical data securely and efficiently.',
+    features: [
+      'Centralized patient data management',
+      'Secure data sharing across hospitals',
+      'Advanced search and analytics tools',
+      'Compliance with international health data standards (HIPAA, GDPR)'
+    ],
+    color: 'from-blue-500/20 to-blue-500/5',
   },
 ];
 
