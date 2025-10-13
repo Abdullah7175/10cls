@@ -40,7 +40,7 @@ export function HeroSection() {
         </div>
 
         <h1 className="font-mono text-5xl sm:text-6xl lg:text-7xl font-bold mb-6 tracking-tight">
-          <span className="text-foreground">{'<10cls>'}</span>
+          <span className="text-foreground">{'<10cls/>'}</span>
         </h1>
 
         <div className="h-20 flex items-center justify-center mb-8">

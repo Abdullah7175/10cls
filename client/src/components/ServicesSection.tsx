@@ -4,7 +4,7 @@ import {
   Smartphone, 
   Brain, 
   Code, 
-  Cloud, 
+  Workflow, 
   Settings, 
   Palette, 
   Users 
@@ -32,9 +32,9 @@ const services = [
     description: 'Tailored software solutions designed to meet your unique business requirements and workflows.',
   },
   {
-    icon: Cloud,
-    title: 'Cloud Services',
-    description: 'Scalable cloud infrastructure and migration services to ensure reliability and performance at any scale.',
+    icon: Workflow,
+    title: 'n8n Automation',
+    description: 'Powerful workflow automation solutions using n8n to connect apps, automate processes, and streamline your business operations.',
   },
   {
     icon: Settings,
