@@ -4,7 +4,7 @@ import { ArrowRight, Code2 } from 'lucide-react';
 
 export function HeroSection() {
   const [displayText, setDisplayText] = useState('');
-  const fullText = 'Software Solutions That Scale';
+  const fullText = 'IT & Software Solutions That Scale';
 
   useEffect(() => {
     let currentIndex = 0;
@@ -35,7 +35,7 @@ export function HeroSection() {
         <div className="inline-block mb-6 animate-fade-in">
           <div className="flex items-center gap-2 px-4 py-2 border border-primary/30 rounded-md bg-primary/5">
             <Code2 className="h-4 w-4 text-primary" />
-            <span className="font-mono text-sm text-primary">Innovative Software House</span>
+            <span className="font-mono text-sm text-primary">Innovative IT & Software House</span>
           </div>
         </div>
 
@@ -51,8 +51,8 @@ export function HeroSection() {
         </div>
 
         <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto mb-12 leading-relaxed">
-          We craft cutting-edge software solutions, from web and mobile applications to AI-powered 
-          systems and cloud infrastructure. Transform your vision into reality with our expert team.
+          We craft cutting-edge IT and software solutions, from web and mobile applications to AI-powered 
+          systems, automation workflows, and comprehensive IT consulting. Transform your vision into reality with our expert team.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-4">

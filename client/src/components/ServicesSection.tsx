@@ -7,7 +7,8 @@ import {
   Workflow, 
   Settings, 
   Palette, 
-  Users 
+  Users,
+  FlaskConical
 } from 'lucide-react';
 
 const services = [
@@ -47,9 +48,14 @@ const services = [
     description: 'Beautiful, intuitive interfaces designed with user experience at the forefront of every decision.',
   },
   {
+    icon: FlaskConical,
+    title: 'Research & Development',
+    description: 'Cutting-edge R&D initiatives exploring emerging technologies, prototyping innovative solutions, and driving technological advancement.',
+  },
+  {
     icon: Users,
-    title: 'Consulting',
-    description: 'Expert technical consulting to guide your digital transformation and technology strategy.',
+    title: 'IT Consulting',
+    description: 'Comprehensive IT consulting services including infrastructure planning, system integration, and strategic technology guidance.',
   },
 ];
 
@@ -67,7 +73,7 @@ export function ServicesSection() {
             What We Do Best
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Comprehensive software solutions tailored to your business needs
+            Comprehensive IT and software solutions tailored to your business needs
           </p>
         </div>
 
