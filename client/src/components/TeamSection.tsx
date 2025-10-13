@@ -1,5 +1,5 @@
 import { Card } from '@/components/ui/card';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Github, Linkedin, Twitter } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -8,49 +8,27 @@ const team = [
     name: 'Qutub Ali Khan',
     role: 'CEO & Founder',
     initials: 'QK',
+    image: '/team/qutub-ali-khan.jpg',
     bio: 'Visionary leader with 15+ years in software architecture and business strategy.',
   },
   {
     name: 'Abdullah Anis',
     role: 'CTO',
     initials: 'AA',
-    bio: 'Full-stack expert specializing in scalable cloud architectures and AI integration.',
+    image: '/team/abdullah-anis.jpg',
+    bio: 'Chief Technology Officer overseeing all technical operations and strategic technology decisions.',
   },
   {
-    name: 'Wasif Adeel',
-    role: 'Lead Designer',
-    initials: 'WA',
-    bio: 'Award-winning UI/UX designer passionate about creating delightful user experiences.',
-  },
-  {
-    name: 'Dawood Rehman',
-    role: 'Senior AI/ML',
-    initials: 'DR',
-    bio: 'Machine learning researcher with expertise in deep learning and NLP systems.',
-  },
-  {
-    name: 'David Kim',
-    role: 'DevOps Lead',
-    initials: 'DK',
-    bio: 'Cloud infrastructure specialist with mastery in Kubernetes and automation.',
-  },
-  {
-    name: 'Lisa Anderson',
-    role: 'Mobile Architect',
-    initials: 'LA',
-    bio: 'Cross-platform mobile expert delivering high-performance native experiences.',
-  },
-  {
-    name: 'Afzaal Ur Rehman',
-    role: 'Security Engineer',
-    initials: 'AR',
-    bio: 'Cybersecurity specialist ensuring enterprise-grade protection and compliance.',
-  },
-  {
-    name: 'Rachel Green',
-    role: 'Product Manager',
+    name: 'Rameez Rohra',
+    role: 'COO',
     initials: 'RG',
-    bio: 'Strategic product leader turning customer needs into innovative solutions.',
+    bio: 'Chief Operating Officer managing daily operations and ensuring organizational efficiency.',
+  },
+  {
+    name: 'Danial Khan',
+    role: 'CFO',
+    initials: 'DK',
+    bio: 'Chief Financial Officer responsible for financial planning, risk management, and growth strategy.',
   },
 ];
 
@@ -82,6 +60,11 @@ export function TeamSection() {
             >
               <div className="mb-4 flex justify-center">
                 <Avatar className="h-24 w-24 border-2 border-primary/20">
+                  <AvatarImage 
+                    src={member.image} 
+                    alt={`${member.name} - ${member.role}`}
+                    className="object-cover"
+                  />
                   <AvatarFallback className="bg-primary/10 text-primary font-mono text-lg">
                     {member.initials}
                   </AvatarFallback>
