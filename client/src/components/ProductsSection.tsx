@@ -1,31 +1,47 @@
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Box, Zap, Shield } from 'lucide-react';
+import { ArrowRight, MessageSquare, FileText, Video, FolderOpen, Heart } from 'lucide-react';
 
 const products = [
   {
-    icon: Box,
-    name: 'CodeFlow',
-    tagline: 'Project Management for Developers',
-    description: 'Streamline your development workflow with intelligent task management, code review automation, and team collaboration tools built specifically for software teams.',
-    features: ['Automated code reviews', 'Sprint planning', 'Time tracking', 'Git integration'],
+    icon: MessageSquare,
+    name: 'Complaint Management System (CMS)',
+    tagline: 'Citizen Complaint Tracking & Resolution Platform',
+    description: 'Empower public institutions with a complete complaint management solution designed for transparency, accountability, and efficiency. Built with Laravel and MySQL, the system allows citizens to file, track, and resolve complaints seamlessly.',
+    features: ['Real-time complaint tracking', 'Department-wise routing', 'Automated SMS/email notifications', 'SLA-based escalation system'],
     color: 'from-primary/20 to-primary/5',
   },
   {
-    icon: Zap,
-    name: 'DataPulse',
-    tagline: 'Real-time Analytics Platform',
-    description: 'Transform raw data into actionable insights with our powerful analytics engine. Real-time dashboards, predictive analytics, and custom reporting at your fingertips.',
-    features: ['Real-time dashboards', 'Predictive analytics', 'Custom reports', 'API access'],
+    icon: FileText,
+    name: 'Grievance Redressal Management System (GRMS)',
+    tagline: 'Efficient Citizen Feedback & Grievance Handling',
+    description: 'Built for KWSSIP (a division of KW&SC), this platform provides complete visibility into grievance handling — from submission to resolution — ensuring timely action and transparency across departments.',
+    features: ['Complaint categorization & prioritization', 'Multi-department workflow', 'Automated status updates', 'Analytics dashboard for performance review'],
     color: 'from-accent/20 to-accent/5',
   },
   {
-    icon: Shield,
-    name: 'SecureVault',
-    tagline: 'Enterprise Security Suite',
-    description: 'Comprehensive security solution featuring encryption, access control, audit logging, and compliance management to protect your sensitive business data.',
-    features: ['End-to-end encryption', 'Access control', 'Audit logs', 'Compliance tools'],
+    icon: Video,
+    name: 'Video Archiving Portal (VAP)',
+    tagline: 'Centralized Surveillance Video Storage & Playback',
+    description: 'A powerful React (Next.js) and PostgreSQL-based solution for video archiving and retrieval. Designed to handle high-definition surveillance footage securely and efficiently.',
+    features: ['Scalable cloud storage', 'Secure video playback', 'Metadata tagging and search', 'Role-based access management'],
     color: 'from-chart-3/20 to-chart-3/5',
+  },
+  {
+    icon: FolderOpen,
+    name: 'Files Management Portal (FMP)',
+    tagline: 'Document & File Control System',
+    description: 'Simplify organizational file handling with our secure file management solution. Built on React (Next.js) and PostgreSQL with Nginx, it enables teams to manage, share, and track documents effortlessly.',
+    features: ['Version control', 'Secure upload & access permissions', 'Advanced search & tagging', 'Real-time activity tracking'],
+    color: 'from-primary/20 to-primary/5',
+  },
+  {
+    icon: Heart,
+    name: 'Health-CMS',
+    tagline: 'Digital Health Content Management System',
+    description: 'A dynamic and secure healthcare CMS designed for hospitals and health organizations. Built using React and PostgreSQL, it ensures seamless management of digital health content with data privacy in focus.',
+    features: ['Content creation and publishing tools', 'Data visualization dashboards', 'Secure API for integration', 'HIPAA-compliant design'],
+    color: 'from-accent/20 to-accent/5',
   },
 ];
 
@@ -43,7 +59,7 @@ export function ProductsSection() {
             Software Products
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Innovative SaaS solutions designed to solve real business challenges
+            Innovative solutions designed to simplify operations, enhance transparency, and empower organizations through digital transformation.
           </p>
         </div>
 
