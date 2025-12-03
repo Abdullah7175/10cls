@@ -27,10 +27,10 @@ const team = [
   },
   {
     name: 'Aadil Panhwar',
-    role: 'Project Manager',
+    role: 'Operational Head',
     initials: 'AP',
     image: '/team/aadil.jpg',
-    bio: 'Project Manager responsible for managing the company\'s projects and ensuring the projects are completed on time and within budget.',
+    bio: 'Operational Head responsible for managing the company\'s operations and ensuring the operations are completed on time and within budget.',
   },
   {
     name: 'Afzaal Rahman',
