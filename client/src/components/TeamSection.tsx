@@ -29,7 +29,7 @@ const team = [
     name: 'Aadil Panhwar',
     role: 'Project Manager',
     initials: 'AP',
-    image: '/team/aadil-panhwar.jpg',
+    image: '/team/aadil.jpg',
     bio: 'Project Manager responsible for managing the company\'s projects and ensuring the projects are completed on time and within budget.',
   },
   {
