@@ -20,10 +20,10 @@ const team = [
   },
   {
     name: 'Abdul Wasif Adeel',
-    role: 'Buisness Development Manager',
+    role: 'Director Projects',
     initials: 'AWA',
     image: '/team/abdul-wasif.jpg',
-    bio: 'Business Development Manager responsible for expanding the company\'s market presence and driving growth opportunities.',
+    bio: 'Director Projects responsible for managing the company\'s projects and ensuring the projects are completed on time and within budget.',
   },
   {
     name: 'Aadil Panhwar',
