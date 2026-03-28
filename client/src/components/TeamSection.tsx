@@ -3,7 +3,15 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Github, Linkedin, Twitter } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-const team = [
+type TeamMember = {
+  name: string;
+  role: string;
+  initials: string;
+  bio: string;
+  image?: string;
+};
+
+const team: TeamMember[] = [
   {
     name: 'Qutub Ali Khan',
     role: 'CEO & Founder',
@@ -36,7 +44,6 @@ const team = [
     name: 'Afzaal Rahman',
     role: 'Senior Security Officer',
     initials: 'AR',
-    image: '/team/afzaal.jpg',
     bio: 'Senior Security Officer managing Security operations.',
   },
   {
@@ -83,11 +90,13 @@ export function TeamSection() {
             >
               <div className="mb-4 flex justify-center">
                 <Avatar className="h-24 w-24 border-2 border-primary/20">
-                  <AvatarImage 
-                    src={member.image} 
-                    alt={`${member.name} - ${member.role}`}
-                    className="object-cover"
-                  />
+                  {member.image ? (
+                    <AvatarImage
+                      src={member.image}
+                      alt={`${member.name} - ${member.role}`}
+                      className="object-cover"
+                    />
+                  ) : null}
                   <AvatarFallback className="bg-primary/10 text-primary font-mono text-lg">
                     {member.initials}
                   </AvatarFallback>
