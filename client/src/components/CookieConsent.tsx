@@ -19,7 +19,7 @@ import {
 } from '@/components/ui/sheet';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
-import { loadGoogleAnalytics } from '@/lib/analytics';
+import { initGoogleAnalytics, updateGoogleAnalyticsConsent } from '@/lib/analytics';
 import { getConsent, setConsent, type ConsentState } from '@/lib/cookie-consent';
 import { cn } from '@/lib/utils';
 
@@ -43,17 +43,15 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
   const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
 
   useEffect(() => {
-    if (consent?.analytics) {
-      loadGoogleAnalytics();
-    }
+    initGoogleAnalytics();
+    if (consent?.analytics === true) updateGoogleAnalyticsConsent(true);
+    if (consent?.analytics === false) updateGoogleAnalyticsConsent(false);
   }, [consent]);
 
   const applyConsent = useCallback((next: ConsentState) => {
-    setConsent(next);
     setConsentState(next);
-    if (next.analytics) {
-      loadGoogleAnalytics();
-    }
+    setConsent(next);
+    updateGoogleAnalyticsConsent(next.analytics);
   }, []);
 
   const acceptAll = useCallback(() => {
