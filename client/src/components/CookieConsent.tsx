@@ -72,7 +72,8 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
     setDetailsOpen(false);
   }, [analyticsEnabled, applyConsent]);
 
-  const showBanner = consent === null;
+  // Prevent stacking issues: when the details sheet is open, hide the banner behind it.
+  const showBanner = consent === null && !detailsOpen;
 
   const value = useMemo(() => ({ openPreferences }), [openPreferences]);
 
@@ -83,7 +84,8 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
       {showBanner ? (
         <div
           className={cn(
-            'fixed bottom-0 left-0 right-0 z-[100] border-t border-primary/20 bg-background/95 backdrop-blur-md shadow-lg',
+            // Keep below the Sheet overlay (Radix uses z-50 for overlay).
+            'fixed bottom-0 left-0 right-0 z-[40] border-t border-primary/20 bg-background/95 backdrop-blur-md shadow-lg',
             'animate-in fade-in-0 slide-in-from-bottom-2 duration-300',
           )}
           role="dialog"
