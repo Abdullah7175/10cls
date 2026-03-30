@@ -2,8 +2,10 @@ import { Github, Linkedin, Twitter, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Link, useLocation } from 'wouter';
+import { useCookieConsent } from '@/components/CookieConsent';
 
 export function Footer() {
+  const { openPreferences } = useCookieConsent();
   const currentYear = new Date().getFullYear();
   const [location] = useLocation();
 
@@ -105,6 +107,18 @@ export function Footer() {
                     )}
                   </li>
                 ))}
+                {category === 'Legal' ? (
+                  <li>
+                    <button
+                      type="button"
+                      onClick={openPreferences}
+                      className="text-sm text-muted-foreground hover:text-primary transition-colors text-left"
+                      data-testid="link-footer-cookie-settings"
+                    >
+                      Cookie settings
+                    </button>
+                  </li>
+                ) : null}
               </ul>
             </div>
           ))}
