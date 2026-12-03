@@ -84,79 +84,90 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
       {showBanner ? (
         <div
           className={cn(
-            // Keep below the Sheet overlay (Radix uses z-50 for overlay).
-            'fixed bottom-0 left-0 right-0 z-[40] border-t border-primary/20 bg-background/95 backdrop-blur-md shadow-lg',
+            'fixed bottom-0 left-0 right-0 z-[40] border-t border-white/10 bg-[#05070a]/95 backdrop-blur-xl',
             'animate-in fade-in-0 slide-in-from-bottom-2 duration-300',
           )}
           role="dialog"
           aria-label="Cookie consent"
         >
-          <div className="max-w-5xl mx-auto px-4 py-5 sm:px-6 lg:px-8">
-            <p className="text-xs font-mono uppercase tracking-wider text-primary mb-2">English</p>
-            <h2 className="font-mono text-lg font-semibold text-foreground mb-2">
-              Privacy on this site
+          <div className="mx-auto max-w-[1400px] px-5 py-5 md:px-8">
+            <h2 className="font-display text-lg font-bold text-foreground mb-2">
+              Cookie settings
             </h2>
-            <p className="text-sm text-muted-foreground leading-relaxed mb-4 max-w-3xl">
-              We collect and process your data on this site to better understand how it is used. You
-              can give your consent to all or selected purposes, or you can decline them all. For
-              more information, see our{' '}
+            <p className="mb-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+              We collect and process data on this site to understand how it is used. You can accept all,
+              decline all, or manage preferences. See our{' '}
               <Link href="/privacy" className="text-primary hover:underline">
-                privacy policy
+                Privacy Policy
+              </Link>
+              {' '}and{' '}
+              <Link href="/cookies" className="text-primary hover:underline">
+                Cookie Policy
               </Link>
               .
             </p>
 
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
-              <div>
-                <p className="text-sm font-medium text-foreground">Analytics</p>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  Anonymous usage data to improve the site (e.g. page views).
-                </p>
-              </div>
+            <div className="mb-4">
+              <p className="text-sm font-medium text-foreground">Analytics</p>
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                Anonymous usage data to improve the site (e.g. page views).
+              </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row flex-wrap gap-2 sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
               <div className="flex flex-wrap gap-2">
-                <Button type="button" size="sm" className="font-mono" onClick={acceptAll}>
+                <Button type="button" size="sm" className="btn-heat rounded-sm font-display uppercase tracking-[0.12em]" onClick={acceptAll}>
                   Accept all
                 </Button>
-                <Button type="button" size="sm" variant="outline" className="font-mono" onClick={declineAll}>
+                <Button type="button" size="sm" variant="outline" className="rounded-sm font-display uppercase tracking-[0.12em]" onClick={declineAll}>
                   Decline all
                 </Button>
                 <Button
                   type="button"
                   size="sm"
                   variant="secondary"
-                  className="font-mono"
+                  className="rounded-sm font-display uppercase tracking-[0.12em]"
                   onClick={openPreferences}
                 >
-                  Consent details
+                  Manage preferences
                 </Button>
               </div>
-              <Link href="/privacy">
-                <Button type="button" size="sm" variant="ghost" className="font-mono w-full sm:w-auto">
-                  Privacy policy
-                </Button>
-              </Link>
+              <div className="flex flex-wrap gap-2">
+                <Link href="/privacy">
+                  <Button type="button" size="sm" variant="ghost" className="rounded-sm font-mono text-xs uppercase tracking-[0.14em]">
+                    Privacy Policy
+                  </Button>
+                </Link>
+                <Link href="/terms">
+                  <Button type="button" size="sm" variant="ghost" className="rounded-sm font-mono text-xs uppercase tracking-[0.14em]">
+                    Terms of Service
+                  </Button>
+                </Link>
+                <Link href="/gdpr">
+                  <Button type="button" size="sm" variant="ghost" className="rounded-sm font-mono text-xs uppercase tracking-[0.14em]">
+                    GDPR
+                  </Button>
+                </Link>
+              </div>
             </div>
           </div>
         </div>
       ) : null}
 
       <Sheet open={detailsOpen} onOpenChange={setDetailsOpen}>
-        <SheetContent side="bottom" className="max-h-[85vh] overflow-y-auto sm:max-w-lg sm:mx-auto rounded-t-xl">
+        <SheetContent side="bottom" className="max-h-[85vh] overflow-y-auto rounded-t-sm border-white/10 bg-[#070a0f] sm:mx-auto sm:max-w-lg">
           <SheetHeader>
-            <SheetTitle className="font-mono text-left">Consent details</SheetTitle>
-            <SheetDescription className="text-left">
+            <SheetTitle className="text-left font-display text-xl font-bold">Cookie settings</SheetTitle>
+            <SheetDescription className="text-left text-muted-foreground">
               Choose whether we may use analytics cookies. You can change this anytime via Cookie
               settings in the footer.
             </SheetDescription>
           </SheetHeader>
 
-          <div className="py-6 space-y-4">
-            <div className="flex items-center justify-between gap-4 rounded-lg border border-border p-4">
+          <div className="space-y-4 py-6">
+            <div className="flex items-center justify-between gap-4 rounded-sm border border-white/10 p-4">
               <div className="space-y-1">
-                <Label htmlFor="analytics-switch" className="text-base">
+                <Label htmlFor="analytics-switch" className="text-base text-foreground">
                   Analytics
                 </Label>
                 <p className="text-xs text-muted-foreground">
@@ -171,13 +182,13 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
             </div>
           </div>
 
-          <SheetFooter className="flex-col sm:flex-row gap-2">
-            <Button type="button" className="font-mono w-full sm:w-auto" onClick={saveDetails}>
+          <SheetFooter className="flex-col gap-2 sm:flex-row">
+            <Button type="button" className="btn-heat w-full rounded-sm font-display uppercase tracking-[0.12em] sm:w-auto" onClick={saveDetails}>
               Save preferences
             </Button>
-            <Link href="/privacy" className="w-full sm:w-auto">
-              <Button type="button" variant="outline" className="font-mono w-full">
-                Privacy policy
+            <Link href="/cookies" className="w-full sm:w-auto">
+              <Button type="button" variant="outline" className="w-full rounded-sm font-display uppercase tracking-[0.12em]">
+                Cookie Policy
               </Button>
             </Link>
           </SheetFooter>

@@ -1,5 +1,4 @@
-import { DotMatrixBackground } from '@/components/DotMatrixBackground';
-import { MatrixRain } from '@/components/MatrixRain';
+import { AtmosphericBackground } from '@/components/AtmosphericBackground';
 import { Navigation } from '@/components/Navigation';
 import { HeroSection } from '@/components/HeroSection';
 import { ServicesSection } from '@/components/ServicesSection';
@@ -17,10 +16,9 @@ export default function Home() {
   useScrollAnimations();
 
   return (
-    <div className="relative min-h-screen bg-background text-foreground">
-      <DotMatrixBackground />
-      <MatrixRain />
-      
+    <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
+      <AtmosphericBackground />
+
       <div className="relative z-10">
         <Navigation />
         <HeroSection />

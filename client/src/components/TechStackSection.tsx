@@ -1,9 +1,9 @@
-import { 
-  SiReact, 
-  SiNodedotjs, 
-  SiPython, 
-  SiTypescript, 
-  SiDocker, 
+import {
+  SiReact,
+  SiNodedotjs,
+  SiPython,
+  SiTypescript,
+  SiDocker,
   SiKubernetes,
   SiAmazon,
   SiPostgresql,
@@ -22,70 +22,52 @@ import {
 } from 'react-icons/si';
 
 const techStack = [
-  { name: 'React', Icon: SiReact, category: 'Frontend' },
-  { name: 'Next.js', Icon: SiNextdotjs, category: 'Frontend' },
-  { name: 'Vue.js', Icon: SiVuedotjs, category: 'Frontend' },
-  { name: 'TypeScript', Icon: SiTypescript, category: 'Frontend' },
-  { name: 'Node.js', Icon: SiNodedotjs, category: 'Backend' },
-  { name: 'Python', Icon: SiPython, category: 'Backend' },
-  { name: 'Go', Icon: SiGo, category: 'Backend' },
-  { name: 'Rust', Icon: SiRust, category: 'Backend' },
-  { name: 'Flutter', Icon: SiFlutter, category: 'Mobile' },
-  { name: 'Swift', Icon: SiSwift, category: 'Mobile' },
-  { name: 'PostgreSQL', Icon: SiPostgresql, category: 'Database' },
-  { name: 'MongoDB', Icon: SiMongodb, category: 'Database' },
-  { name: 'Redis', Icon: SiRedis, category: 'Database' },
-  { name: 'GraphQL', Icon: SiGraphql, category: 'API' },
-  { name: 'AWS', Icon: SiAmazon, category: 'Cloud' },
-  { name: 'Docker', Icon: SiDocker, category: 'Cloud' },
-  { name: 'Kubernetes', Icon: SiKubernetes, category: 'Cloud' },
-  { name: 'TensorFlow', Icon: SiTensorflow, category: 'AI/ML' },
-  { name: 'Jenkins', Icon: SiJenkins, category: 'DevOps' },
-  { name: 'GitHub Actions', Icon: SiGithubactions, category: 'DevOps' },
+  { name: 'React', Icon: SiReact },
+  { name: 'Next.js', Icon: SiNextdotjs },
+  { name: 'Vue.js', Icon: SiVuedotjs },
+  { name: 'TypeScript', Icon: SiTypescript },
+  { name: 'Node.js', Icon: SiNodedotjs },
+  { name: 'Python', Icon: SiPython },
+  { name: 'Go', Icon: SiGo },
+  { name: 'Rust', Icon: SiRust },
+  { name: 'Flutter', Icon: SiFlutter },
+  { name: 'Swift', Icon: SiSwift },
+  { name: 'PostgreSQL', Icon: SiPostgresql },
+  { name: 'MongoDB', Icon: SiMongodb },
+  { name: 'Redis', Icon: SiRedis },
+  { name: 'GraphQL', Icon: SiGraphql },
+  { name: 'AWS', Icon: SiAmazon },
+  { name: 'Docker', Icon: SiDocker },
+  { name: 'Kubernetes', Icon: SiKubernetes },
+  { name: 'TensorFlow', Icon: SiTensorflow },
+  { name: 'Jenkins', Icon: SiJenkins },
+  { name: 'GitHub Actions', Icon: SiGithubactions },
 ];
 
 export function TechStackSection() {
-  const categories = Array.from(new Set(techStack.map(tech => tech.category)));
+  const marquee = [...techStack, ...techStack];
 
   return (
-    <section id="tech-stack" className="relative py-24 sm:py-32 bg-card/50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <div className="inline-block mb-4">
-            <span className="font-mono text-sm text-primary px-3 py-1 border border-primary/30 rounded-md bg-primary/5">
-              {'// Tech Stack'}
-            </span>
-          </div>
-          <h2 className="font-mono text-4xl sm:text-5xl font-bold text-foreground mb-4">
-            Technologies We Use
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+    <section id="tech-stack" className="section-shell border-t border-white/10 overflow-hidden">
+      <div className="mx-auto max-w-[1400px] px-5 md:px-8">
+        <div data-reveal>
+          <h2 className="section-title">Technologies We Use</h2>
+          <p className="section-copy">
             Cutting-edge tools and frameworks powering our solutions
           </p>
         </div>
+      </div>
 
-        <div className="space-y-12">
-          {categories.map((category, catIndex) => (
-            <div key={category} className="animate-fade-in-up" style={{ animationDelay: `${catIndex * 0.1}s` }}>
-              <h3 className="font-mono text-lg font-semibold text-foreground mb-6 text-center">
-                {category}
-              </h3>
-              <div className="flex flex-wrap items-center justify-center gap-8">
-                {techStack
-                  .filter(tech => tech.category === category)
-                  .map((tech, index) => (
-                    <div
-                      key={index}
-                      className="flex flex-col items-center gap-3 p-4 rounded-md hover-elevate active-elevate-2 transition-all group cursor-pointer"
-                      data-testid={`tech-${tech.name.toLowerCase().replace(/\./g, '')}`}
-                    >
-                      <tech.Icon className="h-12 w-12 text-muted-foreground group-hover:text-primary transition-colors" />
-                      <span className="text-sm font-mono text-muted-foreground group-hover:text-foreground transition-colors">
-                        {tech.name}
-                      </span>
-                    </div>
-                  ))}
-              </div>
+      <div className="relative mt-12 border-y border-white/10 bg-primary/[0.03] py-6" data-reveal>
+        <div className="marquee-track gap-10 px-6">
+          {marquee.map((tech, index) => (
+            <div
+              key={`${tech.name}-${index}`}
+              className="flex items-center gap-3 whitespace-nowrap"
+              data-testid={index < techStack.length ? `tech-${tech.name.toLowerCase().replace(/\./g, '')}` : undefined}
+            >
+              <tech.Icon className="h-6 w-6 text-primary" />
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-foreground">{tech.name}</span>
             </div>
           ))}
         </div>

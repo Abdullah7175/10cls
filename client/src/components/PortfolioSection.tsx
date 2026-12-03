@@ -1,5 +1,3 @@
-import { Card } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { ExternalLink } from 'lucide-react';
 
 const projects = [
@@ -49,62 +47,42 @@ const projects = [
 
 export function PortfolioSection() {
   return (
-    <section id="portfolio" className="relative py-24 sm:py-32 bg-card/50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <div className="inline-block mb-4">
-            <span className="font-mono text-sm text-primary px-3 py-1 border border-primary/30 rounded-md bg-primary/5">
-              {'// Portfolio'}
-            </span>
-          </div>
-          <h2 className="font-mono text-4xl sm:text-5xl font-bold text-foreground mb-4">
-            Our Work
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+    <section id="portfolio" className="section-shell border-t border-white/10 bg-white/[0.02]">
+      <div className="mx-auto max-w-[1400px] px-5 md:px-8">
+        <div data-reveal>
+          <h2 className="section-title">Our Work</h2>
+          <p className="section-copy">
             Success stories from clients who trusted us with their digital transformation
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project, index) => (
-            <Card
-              key={index}
-              className="p-6 hover-elevate active-elevate-2 transition-all duration-300 group cursor-pointer animate-fade-in-up"
-              style={{ animationDelay: `${index * 0.1}s` }}
+        <div className="mt-14 grid gap-4 md:grid-cols-2 xl:grid-cols-3" data-reveal-stagger>
+          {projects.map((project) => (
+            <article
+              key={project.title}
+              className="group flex min-h-[280px] flex-col border border-white/10 bg-[#070a0f] p-6 transition-colors hover:border-primary/50"
+              data-reveal-item
               data-testid={`card-portfolio-${project.title.toLowerCase().replace(/\s+/g, '-')}`}
             >
-              <div className="mb-4">
-                <div className="flex items-start justify-between mb-3">
-                  <Badge variant="secondary" className="font-mono text-xs">
-                    {project.category}
-                  </Badge>
-                  <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
-                </div>
-                <h3 className="font-mono text-xl font-semibold mb-2 text-foreground">
-                  {project.title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-                  {project.description}
-                </p>
+              <div className="mb-6 flex items-start justify-between gap-3">
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
+                  {project.category}
+                </span>
+                <ExternalLink className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-primary" />
               </div>
-
-              <div className="mb-4">
-                <div className="flex flex-wrap gap-2">
-                  {project.tech.map((tech, idx) => (
-                    <span
-                      key={idx}
-                      className="text-xs px-2 py-1 rounded-md bg-primary/10 text-primary font-mono"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+              <h3 className="font-display text-2xl font-bold tracking-tight text-foreground">{project.title}</h3>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {project.tech.map((tech) => (
+                  <span key={tech} className="border border-primary/30 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-primary">
+                    {tech}
+                  </span>
+                ))}
               </div>
-
-              <div className="pt-4 border-t border-border">
-                <p className="text-sm font-semibold text-primary">{project.impact}</p>
+              <div className="mt-5 border-t border-white/10 pt-4">
+                <p className="font-display text-sm font-semibold text-primary">{project.impact}</p>
               </div>
-            </Card>
+            </article>
           ))}
         </div>
       </div>

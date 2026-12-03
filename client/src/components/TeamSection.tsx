@@ -1,7 +1,5 @@
-import { Card } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Github, Linkedin, Twitter } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 
 type TeamMember = {
   name: string;
@@ -64,65 +62,52 @@ const team: TeamMember[] = [
 
 export function TeamSection() {
   return (
-    <section id="team" className="relative py-24 sm:py-32">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <div className="inline-block mb-4">
-            <span className="font-mono text-sm text-primary px-3 py-1 border border-primary/30 rounded-md bg-primary/5">
-              {'// Our Team'}
-            </span>
-          </div>
-          <h2 className="font-mono text-4xl sm:text-5xl font-bold text-foreground mb-4">
-            Meet the Experts
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+    <section id="team" className="section-shell border-t border-white/10">
+      <div className="mx-auto max-w-[1400px] px-5 md:px-8">
+        <div data-reveal>
+          <h2 className="section-title">Meet the Experts</h2>
+          <p className="section-copy">
             Talented individuals united by a passion for building exceptional software
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {team.map((member, index) => (
-            <Card
-              key={index}
-              className="p-6 hover-elevate active-elevate-2 transition-all duration-300 text-center group animate-fade-in-up"
-              style={{ animationDelay: `${index * 0.1}s` }}
+        <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" data-reveal-stagger>
+          {team.map((member) => (
+            <article
+              key={member.name}
+              className="group border border-white/10 bg-[#070a0f] p-6 transition-colors hover:border-primary/40"
+              data-reveal-item
               data-testid={`card-team-${member.name.toLowerCase().replace(/\s+/g, '-')}`}
             >
-              <div className="mb-4 flex justify-center">
-                <Avatar className="h-24 w-24 border-2 border-primary/20">
-                  {member.image ? (
-                    <AvatarImage
-                      src={member.image}
-                      alt={`${member.name} - ${member.role}`}
-                      className="object-cover"
-                    />
-                  ) : null}
-                  <AvatarFallback className="bg-primary/10 text-primary font-mono text-lg">
-                    {member.initials}
-                  </AvatarFallback>
-                </Avatar>
-              </div>
-              
-              <h3 className="font-mono text-lg font-semibold mb-1 text-foreground">
-                {member.name}
-              </h3>
-              <p className="text-sm text-primary mb-3">{member.role}</p>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-                {member.bio}
-              </p>
+              <Avatar className="mb-5 h-20 w-20 rounded-sm border border-primary/30">
+                {member.image ? (
+                  <AvatarImage
+                    src={member.image}
+                    alt={`${member.name} - ${member.role}`}
+                    className="rounded-sm object-cover"
+                  />
+                ) : null}
+                <AvatarFallback className="rounded-sm bg-primary/15 font-mono text-primary">
+                  {member.initials}
+                </AvatarFallback>
+              </Avatar>
 
-              <div className="flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                <Button size="icon" variant="ghost" className="h-8 w-8" data-testid={`button-linkedin-${member.initials}`}>
+              <h3 className="font-display text-xl font-bold text-foreground">{member.name}</h3>
+              <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">{member.role}</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{member.bio}</p>
+
+              <div className="mt-5 flex items-center gap-2">
+                <button className="text-muted-foreground transition-colors hover:text-primary" data-testid={`button-linkedin-${member.initials}`}>
                   <Linkedin className="h-4 w-4" />
-                </Button>
-                <Button size="icon" variant="ghost" className="h-8 w-8" data-testid={`button-github-${member.initials}`}>
+                </button>
+                <button className="text-muted-foreground transition-colors hover:text-primary" data-testid={`button-github-${member.initials}`}>
                   <Github className="h-4 w-4" />
-                </Button>
-                <Button size="icon" variant="ghost" className="h-8 w-8" data-testid={`button-twitter-${member.initials}`}>
+                </button>
+                <button className="text-muted-foreground transition-colors hover:text-primary" data-testid={`button-twitter-${member.initials}`}>
                   <Twitter className="h-4 w-4" />
-                </Button>
+                </button>
               </div>
-            </Card>
+            </article>
           ))}
         </div>
       </div>

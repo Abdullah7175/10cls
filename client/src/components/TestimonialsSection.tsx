@@ -1,4 +1,3 @@
-import { Card } from '@/components/ui/card';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Star } from 'lucide-react';
 
@@ -49,54 +48,39 @@ const testimonials = [
 
 export function TestimonialsSection() {
   return (
-    <section id="testimonials" className="relative py-24 sm:py-32">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <div className="inline-block mb-4">
-            <span className="font-mono text-sm text-primary px-3 py-1 border border-primary/30 rounded-md bg-primary/5">
-              {'// Testimonials'}
-            </span>
-          </div>
-          <h2 className="font-mono text-4xl sm:text-5xl font-bold text-foreground mb-4">
-            Client Success Stories
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            What our clients say about working with us
-          </p>
+    <section id="testimonials" className="section-shell border-t border-white/10 bg-white/[0.02]">
+      <div className="mx-auto max-w-[1400px] px-5 md:px-8">
+        <div data-reveal>
+          <h2 className="section-title">Client Success Stories</h2>
+          <p className="section-copy">What our clients say about working with us</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mt-14 grid gap-4 md:grid-cols-2 xl:grid-cols-3" data-reveal-stagger>
           {testimonials.map((testimonial, index) => (
-            <Card
-              key={index}
-              className="p-6 hover-elevate active-elevate-2 transition-all duration-300 animate-fade-in-up"
-              style={{ animationDelay: `${index * 0.1}s` }}
+            <article
+              key={`${testimonial.name}-${index}`}
+              className="flex h-full flex-col border border-white/10 bg-[#070a0f] p-6"
+              data-reveal-item
               data-testid={`card-testimonial-${testimonial.name.toLowerCase().replace(/\s+/g, '-')}`}
             >
-              <div className="flex items-center gap-1 mb-4">
+              <div className="mb-4 flex items-center gap-1">
                 {Array.from({ length: testimonial.rating }).map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-primary text-primary" />
+                  <Star key={i} className="h-3.5 w-3.5 fill-primary text-primary" />
                 ))}
               </div>
-
-              <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                "{testimonial.content}"
-              </p>
-
-              <div className="flex items-center gap-3 pt-4 border-t border-border">
-                <Avatar className="h-10 w-10">
-                  <AvatarFallback className="bg-primary/10 text-primary font-mono text-sm">
+              <p className="flex-1 text-sm leading-relaxed text-muted-foreground">"{testimonial.content}"</p>
+              <div className="mt-6 flex items-center gap-3 border-t border-white/10 pt-4">
+                <Avatar className="h-10 w-10 rounded-sm">
+                  <AvatarFallback className="rounded-sm bg-primary/15 font-mono text-sm text-primary">
                     {testimonial.initials}
                   </AvatarFallback>
                 </Avatar>
                 <div>
-                  <div className="font-mono text-sm font-semibold text-foreground">
-                    {testimonial.name}
-                  </div>
+                  <div className="font-display text-sm font-bold text-foreground">{testimonial.name}</div>
                   <div className="text-xs text-muted-foreground">{testimonial.role}</div>
                 </div>
               </div>
-            </Card>
+            </article>
           ))}
         </div>
       </div>

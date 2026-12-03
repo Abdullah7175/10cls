@@ -86,6 +86,7 @@ export default {
         sans: ["var(--font-sans)"],
         serif: ["var(--font-serif)"],
         mono: ["var(--font-mono)"],
+        display: ["var(--font-display)", "sans-serif"],
       },
       keyframes: {
         "accordion-down": {
@@ -142,6 +143,14 @@ export default {
           "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-10px)" },
         },
+        "drift": {
+          "0%, 100%": { transform: "translate3d(0, 0, 0) scale(1)" },
+          "50%": { transform: "translate3d(24px, -18px, 0) scale(1.05)" },
+        },
+        "drift-delayed": {
+          "0%, 100%": { transform: "translate3d(0, 0, 0) scale(1)" },
+          "50%": { transform: "translate3d(-20px, 16px, 0) scale(1.08)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -156,6 +165,8 @@ export default {
         "blink": "blink 1s step-end infinite",
         "pulse-glow": "pulse-glow 2s ease-in-out infinite",
         "float": "float 3s ease-in-out infinite",
+        "drift": "drift 14s ease-in-out infinite",
+        "drift-delayed": "drift-delayed 18s ease-in-out infinite",
       },
     },
   },

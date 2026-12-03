@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { useLocation, Link } from 'wouter';
+import { BrandLogo } from '@/components/BrandLogo';
 
 export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -9,33 +9,22 @@ export function Navigation() {
   const [location] = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 18);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      setIsMobileMenuOpen(false);
-    }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    setIsMobileMenuOpen(false);
   };
 
   const handleNavigation = (id: string) => {
-    if (location === '/') {
-      // If we're on the home page, scroll to section
-      scrollToSection(id);
-    } else {
-      // If we're on another page, navigate to home with hash
-      window.location.href = `/#${id}`;
-    }
+    if (location === '/') scrollToSection(id);
+    else window.location.href = `/#${id}`;
   };
 
   const navItems = [
-    { label: 'Home', id: 'home' },
     { label: 'Services', id: 'services' },
     { label: 'Products', id: 'products' },
     { label: 'Portfolio', id: 'portfolio' },
@@ -45,64 +34,67 @@ export function Navigation() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-background/95 backdrop-blur-sm border-b border-border' : 'bg-transparent'
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        isScrolled ? 'border-b border-white/10 bg-[#05070a]/80 backdrop-blur-xl' : 'bg-transparent'
       }`}
     >
       <div
         data-scroll-progress
-        className="absolute top-0 left-0 h-[2px] w-full scale-x-0 bg-gradient-to-r from-primary/60 via-primary to-primary/60"
+        className="absolute left-0 top-0 h-[2px] w-full origin-left scale-x-0 bg-gradient-to-r from-primary via-accent to-primary"
       />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <Link href="/">
-            <button
-              className="font-mono text-2xl font-bold text-primary hover-elevate active-elevate-2 px-3 py-1 rounded-md transition-all"
-              data-testid="link-home"
-            >
-              {'<10cls/>'}
-            </button>
-          </Link>
 
-          <div className="hidden md:flex items-center gap-1">
-            {navItems.map((item) => (
-              <Button
-                key={item.id}
-                variant="ghost"
-                onClick={() => handleNavigation(item.id)}
-                className="font-mono"
-                data-testid={`link-${item.id}`}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </div>
-
-          <Button
-            size="icon"
-            variant="ghost"
-            className="md:hidden"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            data-testid="button-menu-toggle"
+      <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-5 md:px-8">
+        <Link href="/">
+          <button
+            className="flex items-center transition-opacity hover:opacity-90"
+            data-testid="link-home"
+            aria-label="10cls home"
           >
-            {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </Button>
+            <BrandLogo variant="short" className="h-9 sm:h-10" priority />
+          </button>
+        </Link>
+
+        <div className="hidden items-center gap-8 md:flex">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => handleNavigation(item.id)}
+              className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground transition-colors hover:text-primary"
+              data-testid={`link-${item.id}`}
+            >
+              {item.label}
+            </button>
+          ))}
+          <button
+            onClick={() => handleNavigation('contact')}
+            className="btn-heat rounded-sm px-4 py-2 font-display text-xs font-bold uppercase tracking-[0.16em]"
+            data-testid="link-nav-cta"
+          >
+            Start a project
+          </button>
         </div>
+
+        <button
+          className="md:hidden text-foreground"
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          data-testid="button-menu-toggle"
+        >
+          {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
       </div>
 
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-card border-b border-border" data-testid="mobile-menu">
-          <div className="px-4 py-3 space-y-1">
+        <div className="border-b border-white/10 bg-[#070a0f] px-5 py-4 md:hidden" data-testid="mobile-menu">
+          <div className="flex flex-col gap-3">
             {navItems.map((item) => (
-              <Button
+              <button
                 key={item.id}
-                variant="ghost"
                 onClick={() => handleNavigation(item.id)}
-                className="w-full justify-start font-mono"
+                className="text-left font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground"
                 data-testid={`mobile-link-${item.id}`}
               >
                 {item.label}
-              </Button>
+              </button>
             ))}
           </div>
         </div>
