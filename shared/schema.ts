@@ -30,9 +30,10 @@ export const insertContactMessageSchema = createInsertSchema(contactMessages).om
   id: true,
   createdAt: true,
 }).extend({
-  email: z.string().email("Invalid email address"),
-  name: z.string().min(2, "Name must be at least 2 characters"),
-  message: z.string().min(10, "Message must be at least 10 characters"),
+  email: z.string().trim().email("Invalid email address").max(254),
+  name: z.string().trim().min(2, "Name must be at least 2 characters").max(100),
+  company: z.string().trim().max(120).optional().or(z.literal('')),
+  message: z.string().trim().min(10, "Message must be at least 10 characters").max(5000),
 });
 
 export type InsertContactMessage = z.infer<typeof insertContactMessageSchema>;

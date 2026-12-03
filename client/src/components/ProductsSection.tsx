@@ -61,30 +61,32 @@ export function ProductsSection() {
           </p>
         </div>
 
-        <div className="mt-16 space-y-8" data-reveal-stagger>
+        <div className="mt-16 space-y-6" data-reveal-stagger>
           {products.map((product, index) => (
             <article
               key={product.name}
-              className={`grid overflow-hidden rounded-sm border border-white/10 bg-[#070a0f] md:grid-cols-2 ${
+              className={`esspl-card grid overflow-hidden md:grid-cols-2 ${
                 index % 2 === 1 ? 'md:[&>*:first-child]:order-2' : ''
               }`}
               data-reveal-item
               data-testid={`card-product-${product.name.toLowerCase()}`}
             >
               <div className="flex flex-col justify-center p-7 sm:p-10">
-                <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-sm bg-primary text-primary-foreground">
+                <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-md border border-primary/30 bg-primary/10 text-primary">
                   <product.icon className="h-6 w-6" />
                 </div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">{product.tagline}</p>
-                <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                <p className="esspl-chip w-fit">{product.tagline}</p>
+                <h3 className="mt-4 font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl">
                   {product.name}
                 </h3>
                 <p className="mt-4 leading-relaxed text-muted-foreground">{product.description}</p>
                 <button
+                  type="button"
+                  onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
                   className="mt-8 inline-flex w-fit items-center gap-2 border-b border-primary pb-1 font-display text-sm font-bold uppercase tracking-[0.14em] text-primary"
                   data-testid={`button-learn-more-${product.name.toLowerCase()}`}
                 >
-                  Learn More
+                  Talk to us
                   <ArrowUpRight className="h-4 w-4" />
                 </button>
               </div>

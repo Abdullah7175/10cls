@@ -14,47 +14,47 @@
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
-  /* SIGNAL identity: ink void + acid lime + vermillion */
-  --background: 220 30% 4%;
-  --foreground: 90 20% 96%;
-  --border: 220 16% 16%;
-  --card: 220 24% 7%;
-  --card-foreground: 90 20% 96%;
-  --card-border: 220 16% 14%;
-  --sidebar: 220 28% 6%;
-  --sidebar-foreground: 90 20% 96%;
-  --sidebar-border: 220 16% 14%;
-  --sidebar-primary: 78 100% 62%;
-  --sidebar-primary-foreground: 220 30% 4%;
-  --sidebar-accent: 220 20% 12%;
-  --sidebar-accent-foreground: 90 20% 96%;
-  --sidebar-ring: 78 100% 62%;
-  --popover: 220 24% 7%;
-  --popover-foreground: 90 20% 96%;
-  --popover-border: 220 16% 14%;
-  --primary: 78 100% 62%;
-  --primary-foreground: 220 30% 4%;
-  --secondary: 220 20% 12%;
-  --secondary-foreground: 90 20% 96%;
-  --muted: 220 18% 11%;
-  --muted-foreground: 210 10% 68%;
-  --accent: 12 100% 58%;
+  /* ESSPL-inspired enterprise: deep navy + electric cyan */
+  --background: 222 47% 5%;
+  --foreground: 210 40% 98%;
+  --border: 217 28% 16%;
+  --card: 222 40% 8%;
+  --card-foreground: 210 40% 98%;
+  --card-border: 217 28% 14%;
+  --sidebar: 222 45% 6%;
+  --sidebar-foreground: 210 40% 98%;
+  --sidebar-border: 217 28% 14%;
+  --sidebar-primary: 191 100% 50%;
+  --sidebar-primary-foreground: 222 47% 5%;
+  --sidebar-accent: 217 30% 12%;
+  --sidebar-accent-foreground: 210 40% 98%;
+  --sidebar-ring: 191 100% 50%;
+  --popover: 222 40% 8%;
+  --popover-foreground: 210 40% 98%;
+  --popover-border: 217 28% 14%;
+  --primary: 191 100% 50%;
+  --primary-foreground: 222 47% 5%;
+  --secondary: 217 30% 12%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217 28% 11%;
+  --muted-foreground: 215 16% 70%;
+  --accent: 210 100% 56%;
   --accent-foreground: 0 0% 100%;
   --destructive: 0 84% 45%;
   --destructive-foreground: 0 0% 100%;
-  --input: 220 14% 24%;
-  --ring: 78 100% 62%;
-  --chart-1: 78 100% 62%;
-  --chart-2: 12 100% 58%;
-  --chart-3: 190 90% 55%;
-  --chart-4: 210 10% 70%;
-  --chart-5: 45 100% 60%;
-  --signal-heat: 12 100% 58%;
+  --input: 217 22% 24%;
+  --ring: 191 100% 50%;
+  --chart-1: 191 100% 50%;
+  --chart-2: 210 100% 56%;
+  --chart-3: 199 89% 48%;
+  --chart-4: 215 16% 70%;
+  --chart-5: 187 85% 53%;
+  --signal-heat: 191 100% 50%;
   --font-display: 'Syne', sans-serif;
   --font-sans: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
   --font-serif: 'Plus Jakarta Sans', sans-serif;
   --font-mono: 'Space Mono', ui-monospace, monospace;
-  --radius: 0.2rem;
+  --radius: 0.35rem;
   --shadow-2xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.05);
   --shadow-xs: 0px 1px 3px 0px hsl(0 0% 0% / 0.1);
   --shadow-sm: 0px 2px 4px 0px hsl(0 0% 0% / 0.06), 0px 1px 2px -1px hsl(0 0% 0% / 0.06);
@@ -194,9 +194,9 @@
     color: hsl(var(--foreground));
     background-color: hsl(var(--background));
     background-image:
-      radial-gradient(ellipse 80% 50% at 10% -10%, hsl(78 100% 62% / 0.16), transparent 55%),
-      radial-gradient(ellipse 60% 40% at 95% 15%, hsl(12 100% 58% / 0.12), transparent 50%),
-      linear-gradient(180deg, hsl(220 30% 4%), hsl(220 28% 5%));
+      radial-gradient(ellipse 80% 50% at 12% -8%, hsl(191 100% 50% / 0.14), transparent 55%),
+      radial-gradient(ellipse 55% 40% at 92% 8%, hsl(210 100% 56% / 0.10), transparent 50%),
+      linear-gradient(180deg, hsl(222 47% 5%), hsl(222 45% 6%));
     background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
   }
@@ -234,7 +234,20 @@
 
   .section-title {
     font-family: var(--font-display);
-    @apply mt-5 max-w-4xl text-4xl font-extrabold leading-[0.95] tracking-tight text-foreground sm:text-5xl lg:text-6xl;
+    @apply mt-4 max-w-4xl text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl lg:text-4xl;
+  }
+
+  .esspl-chip {
+    @apply inline-flex items-center rounded-sm border border-primary/25 bg-primary/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-primary;
+  }
+
+  .esspl-card {
+    @apply rounded-md border border-white/10 bg-[rgba(8,12,20,0.85)] transition-all duration-300;
+  }
+
+  .esspl-card:hover {
+    border-color: hsl(var(--primary) / 0.45);
+    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.08), 0 18px 40px -24px hsl(191 100% 50% / 0.35);
   }
 
   .section-copy {

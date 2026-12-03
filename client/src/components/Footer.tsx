@@ -1,4 +1,4 @@
-import { Github, Linkedin, Twitter, Mail } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Link, useLocation } from 'wouter';
 import { useCookieConsent } from '@/components/CookieConsent';
@@ -23,8 +23,8 @@ export function Footer() {
     Company: [
       { label: 'About Us', href: '#about' },
       { label: 'Our Team', href: '#team' },
-      { label: 'Careers', href: '#' },
-      { label: 'Blog', href: '#' },
+      { label: 'Products', href: '#products' },
+      { label: 'Contact', href: '#contact' },
     ],
     Services: [
       { label: 'Web Development', href: '#services' },
@@ -33,9 +33,8 @@ export function Footer() {
       { label: 'Consulting', href: '#services' },
     ],
     Resources: [
-      { label: 'Documentation', href: '#' },
-      { label: 'API Reference', href: '#' },
       { label: 'Case Studies', href: '#portfolio' },
+      { label: 'Tech Stack', href: '#tech-stack' },
       { label: 'Support', href: '#contact' },
     ],
     Legal: [
@@ -47,7 +46,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative border-t border-white/10 bg-[#05070a]">
+    <footer className="relative border-t border-white/10 bg-[#060a12]">
       <div className="mx-auto max-w-[1400px] px-5 py-16 md:px-8">
         <div className="mb-12 grid gap-10 md:grid-cols-2 lg:grid-cols-6">
           <div className="lg:col-span-2">
@@ -59,12 +58,14 @@ export function Footer() {
             <p className="mb-6 max-w-sm text-sm leading-relaxed text-muted-foreground">
               Building the future with innovative software solutions. Transform your business with cutting-edge technology.
             </p>
-            <div className="flex items-center gap-3">
-              <button data-testid="button-footer-github" className="text-muted-foreground hover:text-primary"><Github className="h-5 w-5" /></button>
-              <button data-testid="button-footer-linkedin" className="text-muted-foreground hover:text-primary"><Linkedin className="h-5 w-5" /></button>
-              <button data-testid="button-footer-twitter" className="text-muted-foreground hover:text-primary"><Twitter className="h-5 w-5" /></button>
-              <button data-testid="button-footer-mail" className="text-muted-foreground hover:text-primary"><Mail className="h-5 w-5" /></button>
-            </div>
+            <a
+              href="mailto:info@10cls-corp.com"
+              className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
+              data-testid="button-footer-mail"
+            >
+              <Mail className="h-4 w-4" />
+              info@10cls-corp.com
+            </a>
           </div>
 
           {Object.entries(footerLinks).map(([category, links]) => (
@@ -74,7 +75,11 @@ export function Footer() {
                 {links.map((link) => (
                   <li key={link.label}>
                     {category === 'Legal' ? (
-                      <Link href={link.href} className="text-sm text-muted-foreground hover:text-primary" data-testid={`link-footer-${link.label.toLowerCase().replace(/\s+/g, '-')}`}>
+                      <Link
+                        href={link.href}
+                        className="text-sm text-muted-foreground hover:text-primary"
+                        data-testid={`link-footer-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
+                      >
                         {link.label}
                       </Link>
                     ) : (
@@ -90,7 +95,12 @@ export function Footer() {
                 ))}
                 {category === 'Legal' ? (
                   <li>
-                    <button type="button" onClick={openPreferences} className="text-left text-sm text-muted-foreground hover:text-primary" data-testid="link-footer-cookie-settings">
+                    <button
+                      type="button"
+                      onClick={openPreferences}
+                      className="text-left text-sm text-muted-foreground hover:text-primary"
+                      data-testid="link-footer-cookie-settings"
+                    >
                       Cookie settings
                     </button>
                   </li>
@@ -105,12 +115,27 @@ export function Footer() {
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
               © {currentYear} 10cls. All rights reserved.
             </p>
-            <div className="flex items-center gap-2">
-              <Input type="email" placeholder="Subscribe to newsletter" className="h-10 w-64 rounded-sm border-white/15 bg-black/20" data-testid="input-newsletter" />
-              <button className="btn-heat h-10 rounded-sm px-4 font-display text-xs font-bold uppercase tracking-[0.14em]" data-testid="button-subscribe">
+            <form
+              className="flex items-center gap-2"
+              onSubmit={(e) => {
+                e.preventDefault();
+              }}
+            >
+              <Input
+                type="email"
+                placeholder="Subscribe to newsletter"
+                className="h-10 w-64 rounded-md border-white/15 bg-black/20"
+                data-testid="input-newsletter"
+                aria-label="Newsletter email"
+              />
+              <button
+                type="submit"
+                className="h-10 rounded-md bg-primary px-4 font-display text-xs font-bold uppercase tracking-[0.14em] text-primary-foreground"
+                data-testid="button-subscribe"
+              >
                 Subscribe
               </button>
-            </div>
+            </form>
           </div>
         </div>
       </div>

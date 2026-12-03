@@ -33,13 +33,13 @@ export function HeroVisual() {
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.max(34, Math.floor((width * height) / 22000));
+      const count = Math.max(36, Math.floor((width * height) / 21000));
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: (Math.random() - 0.5) * 0.45,
-        r: 1.4 + Math.random() * 2.4,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4,
+        r: 1.3 + Math.random() * 2.2,
       }));
     };
 
@@ -61,9 +61,7 @@ export function HeroVisual() {
           if (dist < 150) {
             const t = 1 - dist / 150;
             ctx.beginPath();
-            ctx.strokeStyle = i % 5 === 0
-              ? `rgba(255, 77, 46, ${0.16 * t})`
-              : `rgba(184, 255, 60, ${0.22 * t})`;
+            ctx.strokeStyle = `rgba(0, 229, 255, ${0.2 * t})`;
             ctx.lineWidth = 1;
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
@@ -72,7 +70,7 @@ export function HeroVisual() {
         }
 
         ctx.beginPath();
-        ctx.fillStyle = i % 7 === 0 ? 'rgba(255, 77, 46, 0.9)' : 'rgba(184, 255, 60, 0.85)';
+        ctx.fillStyle = i % 6 === 0 ? 'rgba(56, 189, 248, 0.9)' : 'rgba(0, 229, 255, 0.85)';
         ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
         ctx.fill();
       }

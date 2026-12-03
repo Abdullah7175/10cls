@@ -35,12 +35,12 @@ export function Navigation() {
   return (
     <nav
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'border-b border-white/10 bg-[#05070a]/80 backdrop-blur-xl' : 'bg-transparent'
+        isScrolled ? 'border-b border-white/10 bg-[#060a12]/85 backdrop-blur-xl' : 'bg-transparent'
       }`}
     >
       <div
         data-scroll-progress
-        className="absolute left-0 top-0 h-[2px] w-full origin-left scale-x-0 bg-gradient-to-r from-primary via-accent to-primary"
+        className="absolute left-0 top-0 h-[2px] w-full origin-left scale-x-0 bg-gradient-to-r from-primary via-sky-400 to-primary"
       />
 
       <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-5 md:px-8">
@@ -54,12 +54,12 @@ export function Navigation() {
           </button>
         </Link>
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-7 md:flex">
           {navItems.map((item) => (
             <button
               key={item.id}
               onClick={() => handleNavigation(item.id)}
-              className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground transition-colors hover:text-primary"
+              className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-primary"
               data-testid={`link-${item.id}`}
             >
               {item.label}
@@ -67,7 +67,7 @@ export function Navigation() {
           ))}
           <button
             onClick={() => handleNavigation('contact')}
-            className="btn-heat rounded-sm px-4 py-2 font-display text-xs font-bold uppercase tracking-[0.16em]"
+            className="rounded-md bg-primary px-4 py-2 font-display text-xs font-bold uppercase tracking-[0.14em] text-primary-foreground"
             data-testid="link-nav-cta"
           >
             Start a project
@@ -75,7 +75,7 @@ export function Navigation() {
         </div>
 
         <button
-          className="md:hidden text-foreground"
+          className="text-foreground md:hidden"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           data-testid="button-menu-toggle"
         >
@@ -84,7 +84,7 @@ export function Navigation() {
       </div>
 
       {isMobileMenuOpen && (
-        <div className="border-b border-white/10 bg-[#070a0f] px-5 py-4 md:hidden" data-testid="mobile-menu">
+        <div className="border-b border-white/10 bg-[#070b14] px-5 py-4 md:hidden" data-testid="mobile-menu">
           <div className="flex flex-col gap-3">
             {navItems.map((item) => (
               <button

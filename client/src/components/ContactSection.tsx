@@ -31,9 +31,14 @@ export function ContactSection() {
 
   const contactMutation = useMutation({
     mutationFn: async (data: InsertContactMessage) => {
-      return await apiRequest('POST', '/api/contact', data);
+      const res = await apiRequest('POST', '/api/contact', data);
+      return (await res.json()) as {
+        success?: boolean;
+        warning?: string;
+        message?: string;
+      };
     },
-    onSuccess: (response: any) => {
+    onSuccess: (response) => {
       if (response?.warning) {
         toast({
           title: 'Message Received',
@@ -48,9 +53,13 @@ export function ContactSection() {
       form.reset();
     },
     onError: (error: any) => {
+      const raw = typeof error?.message === 'string' ? error.message : '';
+      const friendly = raw.includes('429')
+        ? 'Too many requests. Please wait a few minutes and try again.'
+        : 'Failed to send message. Please try again.';
       toast({
         title: 'Error',
-        description: error?.message || 'Failed to send message. Please try again.',
+        description: friendly,
         variant: 'destructive',
       });
     },
