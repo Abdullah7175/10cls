@@ -11,8 +11,11 @@ import { TechStackSection } from '@/components/TechStackSection';
 import { TestimonialsSection } from '@/components/TestimonialsSection';
 import { ContactSection } from '@/components/ContactSection';
 import { Footer } from '@/components/Footer';
+import { useScrollAnimations } from '@/hooks/use-scroll-animations';
 
 export default function Home() {
+  useScrollAnimations();
+
   return (
     <div className="relative min-h-screen bg-background text-foreground">
       <DotMatrixBackground />

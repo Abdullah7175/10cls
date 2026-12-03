@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Code2 } from 'lucide-react';
+import { SplineBackdrop } from '@/components/SplineBackdrop';
 
 export function HeroSection() {
   const [displayText, setDisplayText] = useState('');
@@ -29,10 +30,25 @@ export function HeroSection() {
 
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-background/95 to-background z-10" />
+      <div className="pointer-events-none absolute inset-0 z-[1] opacity-35" data-hero-spline>
+        <SplineBackdrop className="h-full w-full" />
+      </div>
+      <div className="absolute inset-0 bg-gradient-to-b from-background/85 via-background/90 to-background z-10" />
+      <div
+        data-anime-orb
+        className="pointer-events-none absolute -top-32 -left-24 h-80 w-80 rounded-full bg-primary/20 blur-3xl"
+      />
+      <div
+        data-anime-orb
+        className="pointer-events-none absolute top-24 -right-24 h-72 w-72 rounded-full bg-accent/20 blur-3xl"
+      />
+      <div
+        data-anime-orb
+        className="pointer-events-none absolute bottom-10 left-1/3 h-56 w-56 rounded-full bg-primary/10 blur-3xl"
+      />
       
-      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 text-center">
-        <div className="inline-block mb-6 animate-fade-in">
+      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 text-center" data-hero-content>
+        <div className="inline-block mb-6 animate-fade-in" data-testid="hero-intro-badge">
           <div className="flex items-center gap-2 px-4 py-2 border border-primary/30 rounded-md bg-primary/5">
             <Code2 className="h-4 w-4 text-primary" />
             <span className="font-mono text-sm text-primary">Innovative IT & Software House</span>
@@ -43,7 +59,7 @@ export function HeroSection() {
           <span className="text-foreground">{'<10cls/>'}</span>
         </h1>
 
-        <div className="h-20 flex items-center justify-center mb-8">
+        <div className="h-20 flex items-center justify-center mb-8" data-testid="hero-typing-line">
           <h2 className="font-mono text-2xl sm:text-3xl lg:text-4xl text-primary inline-block">
             {displayText}
             <span className="animate-blink ml-1">|</span>
@@ -55,7 +71,7 @@ export function HeroSection() {
           systems, automation workflows, and comprehensive IT consulting. Transform your vision into reality with our expert team.
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-4">
+        <div className="flex flex-wrap items-center justify-center gap-4" data-testid="hero-cta-group">
           <Button
             size="lg"
             onClick={() => scrollToSection('contact')}

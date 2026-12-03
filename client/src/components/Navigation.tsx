@@ -49,6 +49,10 @@ export function Navigation() {
         isScrolled ? 'bg-background/95 backdrop-blur-sm border-b border-border' : 'bg-transparent'
       }`}
     >
+      <div
+        data-scroll-progress
+        className="absolute top-0 left-0 h-[2px] w-full scale-x-0 bg-gradient-to-r from-primary/60 via-primary to-primary/60"
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <Link href="/">
