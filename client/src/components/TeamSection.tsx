@@ -1,5 +1,12 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Github, Linkedin, Twitter } from 'lucide-react';
+import { Linkedin } from 'lucide-react';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselPrevious,
+  CarouselNext,
+} from '@/components/ui/carousel';
 
 type TeamMember = {
   name: string;
@@ -64,51 +71,93 @@ export function TeamSection() {
   return (
     <section id="team" className="section-shell border-t border-white/10">
       <div className="mx-auto max-w-[1400px] px-5 md:px-8">
-        <div data-reveal>
-          <h2 className="section-title">Meet the Experts</h2>
-          <p className="section-copy">
-            Talented individuals united by a passion for building exceptional software
-          </p>
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end" data-reveal>
+          <div>
+            <h2 className="section-title">Meet the Experts</h2>
+            <p className="section-copy">
+              Talented individuals united by a passion for building exceptional software
+            </p>
+          </div>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" data-reveal-stagger>
-          {team.map((member) => (
-            <article
-              key={member.name}
-              className="group border border-white/10 bg-[#070a0f] p-6 transition-colors hover:border-primary/40"
-              data-reveal-item
-              data-testid={`card-team-${member.name.toLowerCase().replace(/\s+/g, '-')}`}
-            >
-              <Avatar className="mb-5 h-20 w-20 rounded-sm border border-primary/30">
-                {member.image ? (
-                  <AvatarImage
-                    src={member.image}
-                    alt={`${member.name} - ${member.role}`}
-                    className="rounded-sm object-cover"
-                  />
-                ) : null}
-                <AvatarFallback className="rounded-sm bg-primary/15 font-mono text-primary">
-                  {member.initials}
-                </AvatarFallback>
-              </Avatar>
+        <div className="mt-14 relative" data-reveal-stagger>
+          <Carousel
+            opts={{
+              align: 'start',
+              loop: true,
+            }}
+            className="w-full"
+          >
+            <CarouselContent className="-ml-4">
+              {team.map((member) => (
+                <CarouselItem
+                  key={member.name}
+                  className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4"
+                  data-reveal-item
+                >
+                  <article
+                    className="group relative overflow-hidden rounded-md border border-white/10 bg-[#070a0f] p-6 h-[340px] flex flex-col justify-center items-center text-center transition-all duration-300 hover:border-primary/40"
+                    data-testid={`card-team-${member.name.toLowerCase().replace(/\s+/g, '-')}`}
+                  >
+                    {/* Normal State View */}
+                    <div className="flex flex-col items-center justify-center transition-all duration-500 group-hover:scale-95 group-hover:opacity-20">
+                      <Avatar className="h-24 w-24 border border-primary/20 transition-transform duration-500 group-hover:scale-105">
+                        {member.image ? (
+                          <AvatarImage
+                            src={member.image}
+                            alt={`${member.name} - ${member.role}`}
+                            className="object-cover"
+                          />
+                        ) : null}
+                        <AvatarFallback className="bg-primary/10 font-mono text-lg text-primary">
+                          {member.initials}
+                        </AvatarFallback>
+                      </Avatar>
 
-              <h3 className="font-display text-xl font-bold text-foreground">{member.name}</h3>
-              <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">{member.role}</p>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{member.bio}</p>
+                      <h3 className="mt-5 font-display text-xl font-bold text-foreground transition-colors group-hover:text-primary">
+                        {member.name}
+                      </h3>
+                      <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
+                        {member.role}
+                      </p>
+                    </div>
 
-              <div className="mt-5 flex items-center gap-2">
-                <button className="text-muted-foreground transition-colors hover:text-primary" data-testid={`button-linkedin-${member.initials}`}>
-                  <Linkedin className="h-4 w-4" />
-                </button>
-                <button className="text-muted-foreground transition-colors hover:text-primary" data-testid={`button-github-${member.initials}`}>
-                  <Github className="h-4 w-4" />
-                </button>
-                <button className="text-muted-foreground transition-colors hover:text-primary" data-testid={`button-twitter-${member.initials}`}>
-                  <Twitter className="h-4 w-4" />
-                </button>
-              </div>
-            </article>
-          ))}
+                    {/* Interactive Hover Reveal Panel */}
+                    <div
+                      className="absolute inset-0 bg-[#060a12]/95 p-6 flex flex-col justify-between opacity-0 translate-y-4 pointer-events-none group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500"
+                      style={{ transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
+                    >
+                      <div className="flex-1 flex flex-col items-center justify-center">
+                        <h4 className="font-display text-lg font-bold text-foreground mb-1">
+                          {member.name}
+                        </h4>
+                        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent mb-4">
+                          {member.role}
+                        </p>
+                        <p className="text-sm leading-relaxed text-muted-foreground line-clamp-5">
+                          {member.bio}
+                        </p>
+                      </div>
+                      <div className="mt-4 border-t border-white/10 pt-4 flex justify-center">
+                        <button
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-sm bg-primary/10 text-primary transition-all duration-300 hover:bg-primary hover:text-primary-foreground"
+                          data-testid={`button-linkedin-${member.initials}`}
+                          aria-label={`${member.name} LinkedIn Profile`}
+                        >
+                          <Linkedin className="h-4 w-4" />
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+
+            <div className="mt-8 flex justify-end gap-2 sm:absolute sm:-top-16 sm:right-0 sm:mt-0">
+              <CarouselPrevious className="static h-10 w-10 border-white/10 bg-[#070a0f] text-foreground hover:bg-primary/10 hover:text-primary rounded-sm translate-y-0" />
+              <CarouselNext className="static h-10 w-10 border-white/10 bg-[#070a0f] text-foreground hover:bg-primary/10 hover:text-primary rounded-sm translate-y-0" />
+            </div>
+          </Carousel>
         </div>
       </div>
     </section>
