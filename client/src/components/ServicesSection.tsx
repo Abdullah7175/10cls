@@ -71,12 +71,11 @@ export function ServicesSection() {
 
         <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4" data-reveal-stagger>
           {pillars.map((pillar) => (
-            <div key={pillar.code} className="esspl-card p-5" data-reveal-item>
-              <div className="font-mono text-xs text-primary">{pillar.code}</div>
-              <h3 className="mt-3 font-display text-lg font-bold tracking-tight text-foreground">
+            <div key={pillar.code} className="esspl-card p-5 flex flex-col justify-center min-h-[110px]" data-reveal-item>
+              <h3 className="font-display text-lg font-bold tracking-tight text-foreground">
                 {pillar.title}
               </h3>
-              <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+              <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
                 {pillar.subtitle}
               </p>
             </div>

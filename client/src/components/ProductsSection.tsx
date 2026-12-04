@@ -263,7 +263,6 @@ export function ProductsSection() {
         {/* Stacking Cards Container */}
         <div ref={containerRef} className="relative mt-16 space-y-6 pb-12">
           {products.map((product, index) => {
-            const indexStr = String(index + 1).padStart(2, '0');
             return (
               <div
                 key={product.name}
@@ -288,12 +287,9 @@ export function ProductsSection() {
                   {/* Right Column: Information detail area */}
                   <div className="flex flex-col justify-between p-8 sm:p-12 min-h-[380px]">
                     <div>
-                      {/* Top Header Row: Index + Tagline */}
+                      {/* Top Header Row: Tagline */}
                       <div className="flex items-center justify-between border-b border-white/5 pb-4">
-                        <span className="font-mono text-sm font-extrabold text-primary tracking-wider">
-                          {indexStr}
-                        </span>
-                        <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-muted-foreground/75 text-right pl-4">
+                        <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-muted-foreground/75 text-left">
                           {product.tagline}
                         </span>
                       </div>
