@@ -2,65 +2,65 @@ import { ExternalLink } from 'lucide-react';
 
 const projects = [
   {
-    title: 'FinTech Dashboard',
-    category: 'Web Application',
-    description: 'Real-time financial analytics platform with advanced charting and portfolio management.',
-    tech: ['React', 'Node.js', 'PostgreSQL', 'Chart.js'],
-    impact: '40% increase in user engagement',
+    title: 'KW&SC Hydrant Management Portal',
+    category: 'Government Telematics',
+    description: 'A real-time queue tracking and automated tanker auditing system developed for Karachi Water & Sewerage Corporation, enabling complete visibility into water distribution operations.',
+    tech: ['Laravel', 'MySQL', 'Local Servers'],
+    impact: 'Serving 15M+ citizens of Karachi',
   },
   {
-    title: 'HealthCare Mobile App',
-    category: 'Mobile Development',
-    description: 'HIPAA-compliant telemedicine platform connecting patients with healthcare providers.',
-    tech: ['React Native', 'Firebase', 'WebRTC'],
-    impact: '10K+ active users',
+    title: 'KWSSIP Grievance Redressal Portal',
+    category: 'Public Administration',
+    description: 'A dedicated citizen feedback routing and grievance redressal platform designed for the Karachi Water and Sewerage Services Improvement Project, ensuring rapid departmental action.',
+    tech: ['Laravel', 'MySQL', 'SLA Escalations'],
+    impact: '95%+ automated complaint resolution',
   },
   {
-    title: 'E-Commerce Platform',
-    category: 'Full Stack',
-    description: 'Scalable multi-vendor marketplace with AI-powered product recommendations.',
-    tech: ['Next.js', 'Python', 'TensorFlow', 'Redis'],
-    impact: '$2M+ in transactions',
+    title: 'Command & Control Video Archiving Hub',
+    category: 'Municipal Security',
+    description: 'A centralized surveillance archiving and secure playback engine implemented to monitor contractor projects, manage video feeds, and handle security audits seamlessly.',
+    tech: ['React (Next.js)', 'PostgreSQL', 'Nginx'],
+    impact: '24/7 Security compliance audits',
   },
   {
-    title: 'AI Content Generator',
-    category: 'AI/ML',
-    description: 'GPT-powered content creation tool for marketing teams and content creators.',
-    tech: ['Python', 'OpenAI', 'FastAPI', 'React'],
-    impact: '500+ businesses served',
+    title: 'eFiling Management Portal (EFP)',
+    category: 'Enterprise Digitalization',
+    description: 'An enterprise-grade paperless filing system deployed across departments to securely archive, track, and manage documents, completely eliminating file loss.',
+    tech: ['React (Next.js)', 'PostgreSQL', 'Nginx'],
+    impact: 'Zero paper waste, 100% tracking accuracy',
   },
   {
-    title: 'DevOps Automation Suite',
-    category: 'Cloud Infrastructure',
-    description: 'Comprehensive CI/CD pipeline with automated testing and deployment workflows.',
-    tech: ['Docker', 'Kubernetes', 'Jenkins', 'Terraform'],
-    impact: '70% faster deployments',
+    title: 'SCADA Water Utility Monitoring',
+    category: 'Public Utilities',
+    description: 'Real-time telemetry and SCADA automation platform designed to monitor tube well operations, water flow rates, and reservoir levels to optimize municipal utility distribution.',
+    tech: ['SCADA', 'Telemetry Nodes', 'IoT Alerts'],
+    impact: 'Prevents daily resource distribution losses',
   },
   {
-    title: 'CRM System',
-    category: 'Enterprise Software',
-    description: 'Custom CRM solution with advanced analytics and customer journey tracking.',
-    tech: ['Vue.js', 'Laravel', 'MySQL', 'Elasticsearch'],
-    impact: '200+ sales teams empowered',
+    title: 'Fleet Logistics Telematics System',
+    category: 'Commercial Vehicle Logistics',
+    description: 'A nationwide GPS telematics platform tracking fleet coordinates, route geofencing parameters, remote engine immobilization, and fuel telemetry for logistics firms.',
+    tech: ['GPS Coordinates', 'Engine Immobilization', 'Telemetry'],
+    impact: '35%+ logistics operational boost',
   },
 ];
 
 export function PortfolioSection() {
   return (
-    <section id="portfolio" className="section-shell border-t border-white/10 bg-white/[0.02]">
+    <section id="portfolio" className="section-shell border-t border-border bg-white/[0.01]">
       <div className="mx-auto max-w-[1400px] px-5 md:px-8">
         <div data-reveal>
-          <h2 className="section-title">Our Work</h2>
+          <h2 className="section-title">Our Work in Pakistan</h2>
           <p className="section-copy">
-            Success stories from clients who trusted us with their digital transformation
+            Enterprise-grade custom solutions delivered for government institutions and leading private organizations across Pakistan.
           </p>
         </div>
 
-        <div className="mt-14 grid gap-4 md:grid-cols-2 xl:grid-cols-3" data-reveal-stagger>
+        <div className="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-3" data-reveal-stagger>
           {projects.map((project) => (
             <article
               key={project.title}
-              className="group flex min-h-[280px] flex-col border border-white/10 bg-[#070a0f] p-6 transition-colors hover:border-primary/50"
+              className="group flex min-h-[300px] flex-col rounded-xl border border-border bg-card p-7 shadow-[0_8px_30px_rgb(0,0,0,0.01)] transition-all duration-300 hover:border-primary/30 hover:shadow-lg"
               data-reveal-item
               data-testid={`card-portfolio-${project.title.toLowerCase().replace(/\s+/g, '-')}`}
             >
@@ -70,16 +70,17 @@ export function PortfolioSection() {
                 </span>
                 <ExternalLink className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-primary" />
               </div>
-              <h3 className="font-display text-2xl font-bold tracking-tight text-foreground">{project.title}</h3>
+              <h3 className="font-display text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-primary">{project.title}</h3>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
-              <div className="mt-5 flex flex-wrap gap-2">
+              
+              <div className="mt-5 flex flex-wrap gap-1.5">
                 {project.tech.map((tech) => (
-                  <span key={tech} className="border border-primary/30 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-primary">
+                  <span key={tech} className="border border-primary/20 bg-primary/5 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.1em] text-primary rounded-sm">
                     {tech}
                   </span>
                 ))}
               </div>
-              <div className="mt-5 border-t border-white/10 pt-4">
+              <div className="mt-6 border-t border-border pt-4">
                 <p className="font-display text-sm font-semibold text-primary">{project.impact}</p>
               </div>
             </article>

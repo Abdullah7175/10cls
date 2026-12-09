@@ -43,11 +43,15 @@ export function HeroSection() {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const handleOpenBooking = () => {
+    window.dispatchEvent(new CustomEvent('open-booking-modal'));
+  };
+
   return (
-    <section id="home" className="relative min-h-[100svh] overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 z-0 opacity-55" data-hero-visual>
+    <section id="home" className="relative min-h-[100svh] overflow-hidden bg-white">
+      <div className="pointer-events-none absolute inset-0 z-0 opacity-45" data-hero-visual>
         <HeroVisual />
-        <div className="absolute inset-0 bg-[linear-gradient(115deg,rgba(6,10,18,0.94)_12%,rgba(6,10,18,0.62)_52%,rgba(6,10,18,0.9)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.9)_12%,rgba(248,250,252,0.5)_52%,rgba(255,255,255,0.95)_100%)]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1400px] px-5 pb-16 pt-28 md:px-8 lg:pb-20">
@@ -56,19 +60,18 @@ export function HeroSection() {
         </div>
 
         <div className="mt-8 max-w-3xl" data-hero-animate data-testid="hero-typing-line">
-          <h1 className="font-display text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
+          <h1 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-[3rem]">
             {displayText}
-            <span className="ml-1 inline-block h-[0.9em] w-[2px] animate-blink bg-primary align-[-0.08em]" />
+            <span className="ml-1 inline-block h-[0.9em] w-[3px] animate-blink bg-primary align-[-0.08em]" />
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            We craft cutting-edge IT and software solutions, from web and mobile applications to AI-powered
-            systems, automation workflows, and comprehensive IT consulting. Transform your vision into reality with our expert team.
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg font-light">
+            We craft customized IT and software products for public institutions and commercial enterprises across Pakistan. From web/mobile systems to SCADA telemetry, paperless eFiling portals, and automated integrations.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3" data-testid="hero-cta-group">
             <button
-              onClick={() => scrollToSection('contact')}
-              className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3.5 font-display text-sm font-bold uppercase tracking-[0.14em] text-primary-foreground transition hover:brightness-110"
+              onClick={handleOpenBooking}
+              className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-4 font-display text-sm font-bold uppercase tracking-[0.14em] text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-primary/95 hover:scale-[1.02]"
               data-testid="button-get-started"
             >
               Get Started
@@ -76,7 +79,7 @@ export function HeroSection() {
             </button>
             <button
               onClick={() => scrollToSection('services')}
-              className="inline-flex items-center gap-2 rounded-md border border-primary/40 px-6 py-3.5 font-display text-sm font-bold uppercase tracking-[0.14em] text-primary transition hover:bg-primary/10"
+              className="inline-flex items-center gap-2 rounded-xl border border-primary/20 bg-white px-6 py-4 font-display text-sm font-bold uppercase tracking-[0.14em] text-primary transition-all hover:bg-primary/5 hover:scale-[1.02]"
               data-testid="button-explore-services"
             >
               Explore Services
@@ -88,7 +91,7 @@ export function HeroSection() {
           {capabilityCards.map((card) => (
             <article
               key={card.title}
-              className="esspl-card p-5"
+              className="esspl-card p-6 rounded-xl border border-border bg-card shadow-[0_8px_30px_rgb(0,0,0,0.01)] hover:shadow-md hover:border-primary/20 transition-all duration-300"
               data-reveal-item
             >
               <h3 className="font-display text-base font-bold tracking-tight text-foreground sm:text-lg">
@@ -96,7 +99,7 @@ export function HeroSection() {
               </h3>
               <div className="mt-4 flex flex-wrap gap-2">
                 {card.tags.map((tag) => (
-                  <span key={tag} className="esspl-chip">
+                  <span key={tag} className="esspl-chip border border-primary/25 bg-primary/5 text-primary text-[10px] font-semibold px-2 py-0.5 rounded-md font-mono">
                     {tag}
                   </span>
                 ))}
@@ -105,12 +108,12 @@ export function HeroSection() {
           ))}
         </div>
 
-        <div className="mt-10 grid grid-cols-2 gap-3 border-t border-white/10 pt-8 md:grid-cols-4" data-hero-animate>
+        <div className="mt-10 grid grid-cols-2 gap-3 border-t border-border pt-8 md:grid-cols-4" data-hero-animate>
           {[
-            { value: '100+', label: 'Projects Delivered' },
-            { value: '50+', label: 'Happy Clients' },
-            { value: '15+', label: 'Team Members' },
-            { value: '5+', label: 'Years Experience' },
+            { value: '15+', label: 'Custom Systems Deployed' },
+            { value: '15M+', label: 'Pakistani Citizens Served' },
+            { value: '15+', label: 'Expert Architects' },
+            { value: '5+', label: 'Years of Growth' },
           ].map((stat) => (
             <div key={stat.label} data-testid={`stat-${stat.label.toLowerCase().replace(/\s+/g, '-')}`}>
               <div className="font-display text-2xl font-extrabold text-primary sm:text-3xl">{stat.value}</div>

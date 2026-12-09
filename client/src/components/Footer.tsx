@@ -46,7 +46,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative border-t border-white/10 bg-[#060a12]">
+    <footer className="relative border-t border-border bg-slate-50">
       <div className="mx-auto max-w-[1400px] px-5 py-16 md:px-8">
         <div className="mb-12 grid gap-10 md:grid-cols-2 lg:grid-cols-6">
           <div className="lg:col-span-2">
@@ -55,12 +55,12 @@ export function Footer() {
                 <BrandLogo variant="full" className="h-14 sm:h-16" />
               </div>
             </Link>
-            <p className="mb-6 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              Building the future with innovative software solutions. Transform your business with cutting-edge technology.
+            <p className="mb-6 max-w-sm text-sm leading-relaxed text-muted-foreground font-light">
+              Building customized enterprise software architectures and digital transformation systems for public and private organizations.
             </p>
             <a
               href="mailto:info@10cls-corp.com"
-              className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
+              className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary font-semibold"
               data-testid="button-footer-mail"
             >
               <Mail className="h-4 w-4" />
@@ -70,14 +70,14 @@ export function Footer() {
 
           {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category}>
-              <h3 className="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-foreground">{category}</h3>
+              <h3 className="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-foreground font-bold">{category}</h3>
               <ul className="space-y-3">
                 {links.map((link) => (
                   <li key={link.label}>
                     {category === 'Legal' ? (
                       <Link
                         href={link.href}
-                        className="text-sm text-muted-foreground hover:text-primary"
+                        className="text-sm text-muted-foreground hover:text-primary transition-colors font-light"
                         data-testid={`link-footer-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
                       >
                         {link.label}
@@ -85,7 +85,7 @@ export function Footer() {
                     ) : (
                       <button
                         onClick={() => handleNavigation(link.href)}
-                        className="text-left text-sm text-muted-foreground hover:text-primary"
+                        className="text-left text-sm text-muted-foreground hover:text-primary transition-colors font-light"
                         data-testid={`link-footer-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
                       >
                         {link.label}
@@ -98,7 +98,7 @@ export function Footer() {
                     <button
                       type="button"
                       onClick={openPreferences}
-                      className="text-left text-sm text-muted-foreground hover:text-primary"
+                      className="text-left text-sm text-muted-foreground hover:text-primary transition-colors font-light"
                       data-testid="link-footer-cookie-settings"
                     >
                       Cookie settings
@@ -110,9 +110,9 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="border-t border-white/10 pt-8">
+        <div className="border-t border-border pt-8">
           <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground font-medium">
               © {currentYear} 10cls. All rights reserved.
             </p>
             <form
@@ -124,13 +124,13 @@ export function Footer() {
               <Input
                 type="email"
                 placeholder="Subscribe to newsletter"
-                className="h-10 w-64 rounded-md border-white/15 bg-black/20"
+                className="h-10 w-64 rounded-xl border border-border bg-white text-foreground"
                 data-testid="input-newsletter"
                 aria-label="Newsletter email"
               />
               <button
                 type="submit"
-                className="h-10 rounded-md bg-primary px-4 font-display text-xs font-bold uppercase tracking-[0.14em] text-primary-foreground"
+                className="h-10 rounded-xl bg-primary px-4 font-display text-xs font-bold uppercase tracking-[0.14em] text-primary-foreground hover:bg-primary/95 transition-all shadow-sm shadow-primary/10"
                 data-testid="button-subscribe"
               >
                 Subscribe

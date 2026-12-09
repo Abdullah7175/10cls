@@ -194,9 +194,9 @@
     color: hsl(var(--foreground));
     background-color: hsl(var(--background));
     background-image:
-      radial-gradient(ellipse 80% 50% at 12% -8%, hsl(191 100% 50% / 0.14), transparent 55%),
-      radial-gradient(ellipse 55% 40% at 92% 8%, hsl(210 100% 56% / 0.10), transparent 50%),
-      linear-gradient(180deg, hsl(222 47% 5%), hsl(222 45% 6%));
+      radial-gradient(ellipse 80% 50% at 12% -8%, rgba(0, 102, 255, 0.04), transparent 55%),
+      radial-gradient(ellipse 55% 40% at 92% 8%, rgba(0, 229, 255, 0.03), transparent 50%),
+      linear-gradient(180deg, #ffffff, #f8fafc);
     background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
   }
@@ -238,16 +238,16 @@
   }
 
   .esspl-chip {
-    @apply inline-flex items-center rounded-sm border border-primary/25 bg-primary/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-primary;
+    @apply inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-primary;
   }
 
   .esspl-card {
-    @apply rounded-md border border-white/10 bg-[rgba(8,12,20,0.85)] transition-all duration-300;
+    @apply rounded-xl border border-border bg-card shadow-[0_8px_30px_rgb(0,0,0,0.02)] transition-all duration-300;
   }
 
   .esspl-card:hover {
-    border-color: hsl(var(--primary) / 0.45);
-    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.08), 0 18px 40px -24px hsl(191 100% 50% / 0.35);
+    border-color: hsl(var(--primary) / 0.4);
+    box-shadow: 0 12px 30px -10px rgba(0, 102, 255, 0.08);
   }
 
   .section-copy {
@@ -256,12 +256,12 @@
   }
 
   .surface-panel {
-    @apply rounded-sm border border-white/10 bg-white/[0.03] transition-all duration-300;
+    @apply rounded-sm border border-border bg-card transition-all duration-300;
   }
 
   .surface-panel:hover {
-    border-color: hsl(var(--primary) / 0.45);
-    background: hsl(78 100% 62% / 0.05);
+    border-color: hsl(var(--primary) / 0.4);
+    background: rgba(0, 102, 255, 0.02);
   }
 
   .btn-heat {
