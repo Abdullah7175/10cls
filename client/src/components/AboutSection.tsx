@@ -1,26 +1,26 @@
-import { Target, Eye, Award, Rocket, ShieldCheck, Zap, Layers, Users } from 'lucide-react';
+import { Target, Eye, Award, Rocket, Info } from 'lucide-react';
 
 export function AboutSection() {
   const values = [
     {
       icon: Target,
       title: 'Our Mission',
-      description: 'To empower government institutions and private enterprises with tailored software products that eliminate operational inefficiencies and secure critical public data.',
+      description: 'To empower public and private sector enterprises with innovative software solutions that drive absolute transparency, efficiency, and digital transformation.',
     },
     {
       icon: Eye,
       title: 'Our Vision',
-      description: 'To become Pakistan\'s most trusted customized product development house, leading the charge in national paperless digitalization and SCADA water utilities.',
+      description: 'To be the leading enterprise software house in Pakistan, recognized for excellence in custom product engineering and large-scale industrial digitization.',
     },
     {
       icon: Award,
-      title: 'Our Core Values',
-      description: 'We believe in technical transparency, extreme data security, long-term operational resilience, and building software that directly solves community needs.',
+      title: 'Our Values',
+      description: 'Accountability, technical precision, client success, and operational integrity are the core pillars that guide our development team.',
     },
     {
       icon: Rocket,
-      title: 'Our Custom Approach',
-      description: 'Rather than selling rigid AI templates, we perform direct business analysis, design custom software blueprints, and deploy on resilient local or cloud servers.',
+      title: 'Our Approach',
+      description: 'Agile co-development, robust local server infrastructure planning, and a relentless focus on reliable, high-performance security standards.',
     },
   ];
 
@@ -28,92 +28,93 @@ export function AboutSection() {
     <section id="about" className="section-shell border-t border-border bg-white">
       <div className="mx-auto max-w-[1400px] px-5 md:px-8">
         
-        {/* WHO WE ARE PART */}
-        <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-start mb-20" data-reveal>
-          <div>
-            <span className="font-mono text-xs text-primary uppercase tracking-[0.25em] font-bold">
-              Who We Are
-            </span>
-            <h2 className="font-display mt-4 text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-              Customized Software Architects Deployed in Pakistan
+        {/* Who We Are Sub-Section */}
+        <div className="grid gap-10 lg:grid-cols-12 mb-16" data-reveal>
+          <div className="lg:col-span-5 flex flex-col justify-center">
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/5 border border-primary/15 rounded-full w-fit mb-4">
+              <Info className="h-3.5 w-3.5 text-primary" />
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-primary font-bold">Who We Are</span>
+            </div>
+            <h2 className="font-display text-3xl md:text-4xl font-black text-foreground tracking-tight leading-tight">
+              A High-Performance Technology Partner
             </h2>
-            <div className="mt-6 space-y-5 text-sm sm:text-base leading-relaxed text-muted-foreground font-light">
-              <p>
-                <strong className="text-foreground font-semibold">10cls</strong> is a premier customized product engineering and IT consulting house located in Karachi, Pakistan. We are not a template vendor—we are a collective of systems analysts, software architects, and workflow automation engineers dedicated to resolving real-world organizational bottlenecks.
-              </p>
-              <p>
-                We build fully customized, security-grade software products designed to replace manual dependencies. From city-wide water hydrant tracking networks and municipal SCADA telemetry, to paperless eFiling pipelines and command monitoring hubs, we bring digital accountability to both government divisions and high-growth commercial enterprises.
-              </p>
-              <p>
-                As a leading <strong className="text-foreground font-semibold">IT company in Karachi</strong>, we take pride in our on-ground expertise. We work side-by-side with public leaders and private CEOs, engineering custom Laravel, React, and Next.js infrastructures that run reliably on secure local servers or scalable cloud networks.
-              </p>
-            </div>
+            <p className="mt-4 text-sm sm:text-base leading-relaxed text-muted-foreground font-light">
+              We are a dedicated group of custom software architects, automation experts, and system integrators operating nationwide across Pakistan. We specialize in building secure, bespoke, and high-performance software environments for organizations that require complete technical control and localized server deployments.
+            </p>
           </div>
-          
-          <div className="lg:mt-12 space-y-6">
-            <div className="rounded-2xl border border-border bg-slate-50/50 p-8 shadow-[0_8px_30px_rgb(0,0,0,0.01)] relative overflow-hidden">
-              <div className="absolute top-0 right-0 h-32 w-32 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
-              <h3 className="font-display text-lg font-bold text-foreground mb-3 flex items-center gap-2">
-                <ShieldCheck className="h-5 w-5 text-primary" />
-                Pakistan-Based, Locally Deployed
-              </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                We understand the specific infrastructure requirements of Pakistan. Our customized systems are specifically designed to operate on local hosting servers, client intranets, or local XAMPP/Nginx systems to guarantee offline operational resilience.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-border bg-slate-50/50 p-8 shadow-[0_8px_30px_rgb(0,0,0,0.01)] relative overflow-hidden">
-              <div className="absolute bottom-0 right-0 h-32 w-32 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
-              <h3 className="font-display text-lg font-bold text-foreground mb-3 flex items-center gap-2">
-                <Zap className="h-5 w-5 text-primary" />
-                Paperless Digitalization
-              </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                By replacing heavy manual paperwork with optimized eFiling databases, automated SLA escalations, and real-time dashboard analytics, we ensure zero record loss and maximum speed for governmental and corporate workflows.
-              </p>
-            </div>
+          <div className="lg:col-span-7 bg-slate-50 border border-border p-8 sm:p-10 rounded-2xl flex flex-col justify-center relative overflow-hidden">
+            <div className="absolute top-0 right-0 h-40 w-40 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+            <h3 className="font-display text-xl font-bold text-foreground">Our Technical Foundation</h3>
+            <p className="mt-4 text-sm sm:text-base leading-relaxed text-muted-foreground font-light">
+              Unlike agencies that rely on generic SaaS templates, we construct tailored, clean-coded custom ecosystems. We deliver everything from municipal complaint management platforms and SCADA interfaces to paperless electronic filing suites. Our solutions are engineered to integrate seamlessly with both modern cloud structures and localized client environments.
+            </p>
           </div>
         </div>
 
-        {/* MISSION, VISION & APPROACH CARDS */}
-        <div className="mt-14 grid gap-5 md:grid-cols-2" data-reveal-stagger>
+        <div data-reveal>
+          <h2 className="section-title">Leading IT & Software House in Pakistan</h2>
+          <div className="section-copy space-y-4">
+            <p>
+              <strong className="text-foreground">10cls</strong> is a premier Pakistan-based IT and software company specializing in
+              <strong className="text-foreground"> custom software solutions</strong>,
+              <strong className="text-foreground"> web development</strong>,
+              <strong className="text-foreground"> mobile app development</strong>,
+              <strong className="text-foreground"> SCADA & industrial automation</strong>, and
+              <strong className="text-foreground"> digital transformation</strong> for enterprise clients across the country.
+            </p>
+            <p>
+              As a premier <strong className="text-foreground">software house in Pakistan</strong>, we deliver comprehensive
+              <strong className="text-foreground"> IT consulting services</strong> and cutting-edge
+              <strong className="text-foreground"> software development solutions</strong>. Our team of expert developers,
+              designers, and IT consultants work together to create innovative technology solutions that drive business growth.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-14 grid gap-4 md:grid-cols-2" data-reveal-stagger>
           {values.map((value) => (
             <article
               key={value.title}
-              className="rounded-xl border border-border bg-card p-8 shadow-[0_8px_30px_rgb(0,0,0,0.01)] transition-all duration-300 hover:border-primary/20 hover:shadow-lg"
+              className="esspl-card p-7"
               data-reveal-item
               data-testid={`card-value-${value.title.toLowerCase().replace(/\s+/g, '-')}`}
             >
-              <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-sm bg-primary/10 text-primary">
+              <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-md shadow-primary/10">
                 <value.icon className="h-5 w-5" />
               </div>
               <h3 className="font-display text-xl font-bold text-foreground">{value.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground font-light">{value.description}</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{value.description}</p>
             </article>
           ))}
         </div>
 
-        {/* TRUSTED BY LEADERS */}
-        <div className="mt-20 max-w-4xl border-t border-border pt-12" data-reveal>
+        <div className="mt-16 max-w-4xl" data-reveal>
           <h3 className="font-display text-2xl font-bold text-foreground md:text-3xl">
-            Proven Government & Corporate Authority
+            Trusted by Leading Organizations
           </h3>
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground font-light">
-            Our customized systems have successfully revolutionized operational standards for leading public institutions including the <strong className="text-foreground font-semibold">Karachi Water & Sewerage Corporation (KW&SC)</strong> and the <strong className="text-foreground font-semibold">KWSSIP</strong> project. We construct custom, secure products engineered from scratch to meet enterprise-level specifications.
+          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+            Our <strong className="text-foreground">software development company</strong> has successfully delivered enterprise projects for the
+            <strong className="text-foreground"> Karachi Water & Sewerage Corporation (KW&SC)</strong> and other high-profile municipal organizations in Pakistan.
+            We specialize in creating robust, scalable solutions that meet strict compliance and local server requirements.
+          </p>
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+            As a leading <strong className="text-foreground">IT and software house in Pakistan</strong>, we combine technical expertise with
+            business acumen to deliver solutions that not only meet your current needs but also scale with your growth.
+            Our commitment to quality, innovation, and customer satisfaction makes us the preferred choice for
+            <strong className="text-foreground"> software development in Pakistan</strong>.
           </p>
         </div>
 
-        {/* STATS MATRIX */}
-        <div className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-4" data-reveal-stagger>
+        <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-4" data-reveal-stagger>
           {[
-            { label: 'Customized Systems Deployed', value: '15+' },
-            { label: 'Citizens Served Daily', value: '15M+' },
-            { label: 'System Uptime Secured', value: '99.9%' },
-            { label: 'On-Ground Support Hours', value: '24/7' },
+            { label: 'Technologies Mastered', value: '25+' },
+            { label: 'Countries Served', value: '10+' },
+            { label: 'Code Commits', value: '50K+' },
+            { label: 'Support Hours', value: '24/7' },
           ].map((stat) => (
             <div
               key={stat.label}
-              className="bg-card p-8 text-center"
+              className="bg-white p-6 text-center"
               data-reveal-item
               data-testid={`stat-about-${stat.label.toLowerCase().replace(/\s+/g, '-')}`}
             >

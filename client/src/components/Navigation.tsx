@@ -24,7 +24,7 @@ export function Navigation() {
     else window.location.href = `/#${id}`;
   };
 
-  const handleOpenBooking = () => {
+  const openBooking = () => {
     window.dispatchEvent(new CustomEvent('open-booking-modal'));
     setIsMobileMenuOpen(false);
   };
@@ -40,12 +40,12 @@ export function Navigation() {
   return (
     <nav
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'border-b border-border bg-white/80 backdrop-blur-xl shadow-sm' : 'bg-transparent'
+        isScrolled ? 'border-b border-border bg-white/90 backdrop-blur-xl shadow-sm' : 'bg-transparent'
       }`}
     >
       <div
         data-scroll-progress
-        className="absolute left-0 top-0 h-[2px] w-full origin-left scale-x-0 bg-gradient-to-r from-primary via-blue-400 to-primary"
+        className="absolute left-0 top-0 h-[2px] w-full origin-left scale-x-0 bg-primary"
       />
 
       <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-5 md:px-8">
@@ -64,15 +64,15 @@ export function Navigation() {
             <button
               key={item.id}
               onClick={() => handleNavigation(item.id)}
-              className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-primary font-semibold"
+              className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-primary"
               data-testid={`link-${item.id}`}
             >
               {item.label}
             </button>
           ))}
           <button
-            onClick={handleOpenBooking}
-            className="rounded-xl bg-primary px-4 py-2 font-display text-xs font-bold uppercase tracking-[0.14em] text-primary-foreground hover:bg-primary/95 shadow-sm shadow-primary/10 transition-all hover:scale-[1.02]"
+            onClick={openBooking}
+            className="rounded-lg bg-primary px-4 py-2 font-display text-xs font-bold uppercase tracking-[0.14em] text-primary-foreground shadow-md shadow-primary/10 hover:bg-primary/95 hover:shadow-lg transition-all"
             data-testid="link-nav-cta"
           >
             Start a project
@@ -80,7 +80,7 @@ export function Navigation() {
         </div>
 
         <button
-          className="text-foreground md:hidden p-2 hover:bg-slate-100 rounded-lg transition"
+          className="text-foreground md:hidden"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           data-testid="button-menu-toggle"
         >
@@ -89,21 +89,21 @@ export function Navigation() {
       </div>
 
       {isMobileMenuOpen && (
-        <div className="border-b border-border bg-white px-5 py-5 md:hidden shadow-lg" data-testid="mobile-menu">
+        <div className="border-b border-border bg-white/95 backdrop-blur-xl shadow-xl px-5 py-4 md:hidden" data-testid="mobile-menu">
           <div className="flex flex-col gap-4">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => handleNavigation(item.id)}
-                className="text-left font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground font-semibold"
+                className="text-left font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-primary"
                 data-testid={`mobile-link-${item.id}`}
               >
                 {item.label}
               </button>
             ))}
             <button
-              onClick={handleOpenBooking}
-              className="w-full mt-2 rounded-xl bg-primary py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-primary-foreground hover:bg-primary/95 transition-all text-center"
+              onClick={openBooking}
+              className="w-full text-center rounded-lg bg-primary py-2.5 font-display text-xs font-bold uppercase tracking-[0.14em] text-primary-foreground"
             >
               Start a project
             </button>

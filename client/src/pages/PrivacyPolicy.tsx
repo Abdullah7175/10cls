@@ -87,7 +87,7 @@ export default function PrivacyPolicy() {
           <a href="mailto:hello@10cls-corp.com">hello@10cls-corp.com</a>
         </p>
         <p>
-          <strong>Address:</strong> Office # 201-205, KAVISH Crown Plaza, Main Shah re Faisal, Near BALOCH Fly Over, Karachi, Pakistan
+          <strong>Address:</strong> Kavish Crown Plaza, Suite 201, Karachi, Pakistan
         </p>
       </section>
     </LegalPageShell>

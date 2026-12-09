@@ -56,11 +56,11 @@ export function Footer() {
               </div>
             </Link>
             <p className="mb-6 max-w-sm text-sm leading-relaxed text-muted-foreground font-light">
-              Building customized enterprise software architectures and digital transformation systems for public and private organizations.
+              Building the future with innovative custom software solutions. Transform your business operations with our expert engineering team.
             </p>
             <a
               href="mailto:info@10cls-corp.com"
-              className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary font-semibold"
+              className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
               data-testid="button-footer-mail"
             >
               <Mail className="h-4 w-4" />
@@ -77,7 +77,7 @@ export function Footer() {
                     {category === 'Legal' ? (
                       <Link
                         href={link.href}
-                        className="text-sm text-muted-foreground hover:text-primary transition-colors font-light"
+                        className="text-sm text-muted-foreground hover:text-primary font-light"
                         data-testid={`link-footer-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
                       >
                         {link.label}
@@ -85,7 +85,7 @@ export function Footer() {
                     ) : (
                       <button
                         onClick={() => handleNavigation(link.href)}
-                        className="text-left text-sm text-muted-foreground hover:text-primary transition-colors font-light"
+                        className="text-left text-sm text-muted-foreground hover:text-primary font-light"
                         data-testid={`link-footer-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
                       >
                         {link.label}
@@ -98,7 +98,7 @@ export function Footer() {
                     <button
                       type="button"
                       onClick={openPreferences}
-                      className="text-left text-sm text-muted-foreground hover:text-primary transition-colors font-light"
+                      className="text-left text-sm text-muted-foreground hover:text-primary font-light animate-none border-none p-0"
                       data-testid="link-footer-cookie-settings"
                     >
                       Cookie settings
@@ -112,7 +112,7 @@ export function Footer() {
 
         <div className="border-t border-border pt-8">
           <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground font-medium">
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
               © {currentYear} 10cls. All rights reserved.
             </p>
             <form
@@ -124,13 +124,13 @@ export function Footer() {
               <Input
                 type="email"
                 placeholder="Subscribe to newsletter"
-                className="h-10 w-64 rounded-xl border border-border bg-white text-foreground"
+                className="h-10 w-64 rounded-lg border-border bg-white text-foreground"
                 data-testid="input-newsletter"
                 aria-label="Newsletter email"
               />
               <button
                 type="submit"
-                className="h-10 rounded-xl bg-primary px-4 font-display text-xs font-bold uppercase tracking-[0.14em] text-primary-foreground hover:bg-primary/95 transition-all shadow-sm shadow-primary/10"
+                className="h-10 rounded-lg bg-primary px-4 font-display text-xs font-bold uppercase tracking-[0.14em] text-primary-foreground shadow-sm hover:bg-primary/95"
                 data-testid="button-subscribe"
               >
                 Subscribe

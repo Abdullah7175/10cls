@@ -13,42 +13,42 @@ const testimonials = [
     name: 'Bhutto Illahi Baksh',
     role: 'Deputy Project Director, Karachi Water & Sewerage Corporation (KW&SC)',
     initials: 'BIB',
-    content: 'The Hydrant Management Portal developed by 10cls has completely transformed how we monitor and manage hydrant operations across Karachi. With real-time tracking, automated reporting, and role-based access, our field teams are now more efficient than ever. The system is extremely secure and runs smoothly on our local server infrastructure — a major leap forward in our digital transformation.',
+    content: 'The Hydrant Management Portal developed by 10cls has completely transformed how we monitor and manage hydrant operations across Karachi. With real-time tracking, automated reporting, and role-based access, our field teams are now more efficient than ever. The system runs smoothly and securely, representing a major leap forward in our digital transformation.',
     rating: 5,
   },
   {
     name: 'Hameeda',
-    role: 'Project Director IT, Karachi Water & Sewerage Corporation (KW&SC)',
-    initials: 'HM',
-    content: '10cls delivered a Customized Complaint Management Portal that revolutionized our citizen response operations. The system allows for rapid complaint tracking, SLA monitoring, and seamless coordination between departments. The portal has drastically improved our response times, proving that bespoke systems beat template-built ones every single time.',
+    role: 'Project Manager IT, Karachi Water & Sewerage Corporation (KW&SC)',
+    initials: 'H',
+    content: '10cls delivered the Complaint Management Portal that revolutionized our citizen response operations. The system allows for streamlined complaint tracking, SLA monitoring, and seamless coordination between municipal departments. The portal has significantly improved our response time and public transparency.',
     rating: 5,
   },
   {
     name: 'Engr. Syed Salahauddin',
     role: 'PD(IT), KWSSIP (A Project of KW&SC)',
     initials: 'SS',
-    content: 'Our Grievance Redressal Management System for KWSSIP was delivered by 10cls with precision and speed. The custom-built platform provides complete visibility into grievance lifecycles and automated SLA escalations. It\'s a user-friendly solution that has streamlined feedback handling across multiple public divisions.',
+    content: 'Our Grievance Redressal Management System for KWSSIP was delivered by 10cls with precision and speed. The platform provides complete visibility into grievance lifecycles and automated escalation processes. It\'s an exceptionally user-friendly solution that has streamlined feedback handling across multiple town divisions.',
     rating: 5,
   },
   {
-    name: 'Mohammad Haris Khan',
-    role: 'Executive Director, Sindh Municipal Infrastructure Initiative',
-    initials: 'MHK',
-    content: 'Implementing the SCADA telemetry systems with 10cls has saved our regional water utility significant hours of manual checking. The real-time flow dashboards and immediate SMS alerts keep our field operators informed of every pipe well anomaly before citizen complaints even start.',
+    name: 'Dr. Sarah Qutub',
+    role: 'Project Director, Health-CMS Project',
+    initials: 'SQ',
+    content: 'The Health-CMS platform developed by 10cls has modernized our digital content operations. It simplifies patient-facing data visualizations, secure content publishing, and department-level performance monitoring with robust HIPAA-grade security features.',
     rating: 5,
   },
   {
-    name: 'Brig. (Rtd.) Tariq Javed',
-    role: 'Chief of Logistics, Indus Transport Logistics Pvt Ltd.',
-    initials: 'TJ',
-    content: '10cls customized a GPS-based fleet management platform exactly to our specifications. Unlike standard commercial packages that charge heavy subscription fees, we have our own database containing real-time coordinates, fuel telemetry, and geo-fenced routes running flawlessly. A complete game changer for Pakistan\'s logistics sector.',
+    name: 'Ahmed Ali Siddique',
+    role: 'CEO, Karachi Water & Sewerage Corporation (KW&SC)',
+    initials: 'AA',
+    content: 'Their custom e-Filing and files management portals have drastically reduced paperwork, lag, and file loss across our administrative divisions. It has streamlined collaborative document approvals and improved inter-departmental workflows.',
     rating: 5,
   },
   {
-    name: 'Dr. Farooq Shah',
-    role: 'Chief Executive, National Medical Services Hub',
-    initials: 'FS',
-    content: 'We transitioned to 10cls\'s paperless eFiling system to coordinate internal transmittals and records across three major Karachi health centers. The reliability, security rights configuration, and simplicity of eFiling have saved thousands of staff hours, making auditing effortless.',
+    name: 'Faisal Qureshi',
+    role: 'Director Operations, Logistics Pakistan',
+    initials: 'FQ',
+    content: 'The customized Fleet Management solution delivered by 10cls provides real-time GPS coordinates and route analytics for our distribution network. It has drastically improved transit tracking and fuel efficiency.',
     rating: 5,
   },
 ];
@@ -59,11 +59,8 @@ export function TestimonialsSection() {
       <div className="mx-auto max-w-[1400px] px-5 md:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end" data-reveal>
           <div>
-            <span className="font-mono text-xs text-primary uppercase tracking-[0.25em] font-bold">
-              Testimonials
-            </span>
-            <h2 className="section-title mt-2">Client Success Stories</h2>
-            <p className="section-copy">What public administrators and private CEOs say about working with 10cls</p>
+            <h2 className="section-title">Client Success Stories</h2>
+            <p className="section-copy">What our clients say about working with us</p>
           </div>
         </div>
 
@@ -83,7 +80,7 @@ export function TestimonialsSection() {
                   data-reveal-item
                 >
                   <article
-                    className="flex h-[380px] flex-col justify-between border border-border bg-card p-8 rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.01)] hover:border-primary/20 hover:shadow-lg transition-all duration-300"
+                    className="flex h-[360px] flex-col justify-between border border-border bg-white p-8 rounded-xl shadow-sm hover:border-primary/20 transition-all duration-300 hover:shadow-md"
                     data-testid={`card-testimonial-${testimonial.name.toLowerCase().replace(/\s+/g, '-')}`}
                   >
                     <div>
@@ -97,9 +94,9 @@ export function TestimonialsSection() {
                       </p>
                     </div>
 
-                    <div className="mt-6 flex items-center gap-4 border-t border-border pt-5">
-                      <Avatar className="h-11 w-11 rounded-sm shrink-0">
-                        <AvatarFallback className="rounded-sm bg-primary/10 font-mono text-sm text-primary border border-primary/20 font-bold">
+                    <div className="mt-6 flex items-center gap-4 border-t border-border/50 pt-5">
+                      <Avatar className="h-11 w-11 rounded-full shrink-0">
+                        <AvatarFallback className="rounded-full bg-primary/5 font-mono text-sm text-primary border border-primary/10">
                           {testimonial.initials}
                         </AvatarFallback>
                       </Avatar>
@@ -118,8 +115,8 @@ export function TestimonialsSection() {
             </CarouselContent>
 
             <div className="mt-8 flex justify-end gap-2 sm:absolute sm:-top-16 sm:right-0 sm:mt-0">
-              <CarouselPrevious className="static h-10 w-10 border border-border bg-card text-foreground hover:bg-primary/10 hover:text-primary rounded-xl translate-y-0" />
-              <CarouselNext className="static h-10 w-10 border border-border bg-card text-foreground hover:bg-primary/10 hover:text-primary rounded-xl translate-y-0" />
+              <CarouselPrevious className="static h-10 w-10 border-border bg-white text-foreground hover:bg-primary/5 hover:text-primary rounded-lg shadow-sm translate-y-0 transition-all" />
+              <CarouselNext className="static h-10 w-10 border-border bg-white text-foreground hover:bg-primary/5 hover:text-primary rounded-lg shadow-sm translate-y-0 transition-all" />
             </div>
           </Carousel>
         </div>

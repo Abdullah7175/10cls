@@ -51,21 +51,18 @@ const serviceCategories = [
 ];
 
 export function ServicesSection() {
-  const handleOpenBooking = () => {
+  const openBooking = () => {
     window.dispatchEvent(new CustomEvent('open-booking-modal'));
   };
 
   return (
-    <section id="services" className="section-shell border-t border-border bg-slate-50/30">
+    <section id="services" className="section-shell border-t border-border">
       <div className="mx-auto max-w-[1400px] px-5 md:px-8">
         <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end" data-reveal>
           <div>
-            <span className="font-mono text-xs text-primary uppercase tracking-[0.25em] font-bold">
-              Our Expertise
-            </span>
-            <h2 className="section-title mt-2">What We Do Best</h2>
+            <h2 className="section-title">What We Do Best</h2>
           </div>
-          <p className="section-copy !mt-0 max-w-xl font-light">
+          <p className="section-copy !mt-0 max-w-xl">
             Comprehensive IT and software solutions tailored to your business needs. We offer end-to-end
             <strong className="text-foreground"> software development services</strong> including custom applications,
             web development, mobile apps, AI/ML solutions, n8n automation, and IT consulting.
@@ -74,15 +71,11 @@ export function ServicesSection() {
 
         <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4" data-reveal-stagger>
           {pillars.map((pillar) => (
-            <div 
-              key={pillar.code} 
-              className="esspl-card p-6 flex flex-col justify-center min-h-[120px] rounded-xl border border-border bg-card shadow-[0_8px_30px_rgb(0,0,0,0.01)] hover:shadow-md hover:border-primary/20 transition-all duration-300" 
-              data-reveal-item
-            >
+            <div key={pillar.code} className="esspl-card p-5 flex flex-col justify-center min-h-[110px]" data-reveal-item>
               <h3 className="font-display text-lg font-bold tracking-tight text-foreground">
                 {pillar.title}
               </h3>
-              <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-primary font-bold">
+              <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.16em] text-primary font-medium">
                 {pillar.subtitle}
               </p>
             </div>
@@ -93,11 +86,11 @@ export function ServicesSection() {
           {serviceCategories.map((category) => (
             <article
               key={category.title}
-              className="esspl-card flex h-full flex-col p-8 rounded-xl border border-border bg-card shadow-[0_8px_30px_rgb(0,0,0,0.01)] hover:shadow-lg hover:border-primary/20 transition-all duration-300"
+              className="esspl-card flex h-full flex-col p-7"
               data-reveal-item
               data-testid={`card-service-${category.title.toLowerCase().replace(/\s+/g, '-')}`}
             >
-              <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl border border-primary/20 bg-primary/5 text-primary">
+              <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-lg border border-primary/20 bg-primary/5 text-primary">
                 <category.icon className="h-5 w-5" />
               </div>
               <h3 className="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl">
@@ -105,12 +98,12 @@ export function ServicesSection() {
               </h3>
               <div className="mt-3 flex flex-wrap gap-2">
                 {category.tags.map((tag) => (
-                  <span key={tag} className="border border-primary/25 bg-primary/5 text-primary text-[10px] font-semibold px-2.5 py-0.5 rounded-md font-mono">
+                  <span key={tag} className="esspl-chip">
                     {tag}
                   </span>
                 ))}
               </div>
-              <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground font-light">
+              <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">
                 {category.description}
               </p>
               <ul className="mt-6 space-y-2 border-t border-border pt-5">
@@ -125,30 +118,23 @@ export function ServicesSection() {
           ))}
         </div>
 
-        <div className="mt-16 border border-border bg-card p-8 sm:p-10 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.01)]" data-reveal>
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-16 esspl-card p-7 sm:p-9" data-reveal>
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
               <h3 className="font-display text-2xl font-bold tracking-tight text-foreground md:text-3xl">
-                Comprehensive Software Development Services
+                Ready to digitize your operations with a custom enterprise platform?
               </h3>
-              <div className="mt-5 space-y-4 text-sm sm:text-base leading-relaxed text-muted-foreground font-light">
+              <div className="mt-5 space-y-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
                 <p>
-                  Our <strong className="text-foreground">custom software development</strong> services use modern frameworks like Laravel and React
-                  to create tailored business applications. We deliver <strong className="text-foreground font-semibold">responsive web development</strong>
-                  solutions with optimal performance and <strong className="text-foreground font-semibold">mobile app development</strong> for iOS and Android platforms.
-                </p>
-                <p>
-                  Our <strong className="text-foreground font-semibold">AI & Machine Learning</strong> solutions provide intelligent automation systems and data-driven insights.
-                  <strong className="text-foreground font-semibold"> n8n workflow automation</strong> streamlines business processes, while our
-                  <strong className="text-foreground font-semibold"> Research & Development</strong> initiatives explore emerging technologies and prototype innovative solutions.
+                  From robust, localized telemetry SCADA installations to secure e-Filing databases and automated contractual projects management portals, we design and construct elite, clean-coded software ecosystems. Partner with a premier engineering house to modernize your workflows.
                 </p>
               </div>
             </div>
             <button
-              onClick={handleOpenBooking}
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-6 py-4 font-display text-sm font-bold uppercase tracking-[0.14em] text-primary-foreground hover:bg-primary/95 transition-all shadow-lg shadow-primary/10 hover:scale-[1.02]"
+              onClick={openBooking}
+              className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-primary px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-primary-foreground shadow-md shadow-primary/10 hover:bg-primary/95 transition-all"
             >
-              Start a project
+              Schedule a Consultation
               <ArrowUpRight className="h-4 w-4" />
             </button>
           </div>

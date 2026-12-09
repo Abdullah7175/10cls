@@ -10,8 +10,8 @@ import { TechStackSection } from '@/components/TechStackSection';
 import { TestimonialsSection } from '@/components/TestimonialsSection';
 import { ContactSection } from '@/components/ContactSection';
 import { Footer } from '@/components/Footer';
-import { useScrollAnimations } from '@/hooks/use-scroll-animations';
 import { BookingDialog } from '@/components/BookingDialog';
+import { useScrollAnimations } from '@/hooks/use-scroll-animations';
 
 export default function Home() {
   useScrollAnimations();
@@ -19,7 +19,6 @@ export default function Home() {
   return (
     <div className="relative min-h-screen overflow-x-clip bg-background text-foreground">
       <AtmosphericBackground />
-      <BookingDialog />
 
       <div className="relative z-10">
         <Navigation />
@@ -33,6 +32,7 @@ export default function Home() {
         <TestimonialsSection />
         <ContactSection />
         <Footer />
+        <BookingDialog />
       </div>
     </div>
   );

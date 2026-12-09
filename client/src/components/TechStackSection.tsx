@@ -48,20 +48,17 @@ export function TechStackSection() {
   const marquee = [...techStack, ...techStack];
 
   return (
-    <section id="tech-stack" className="section-shell border-t border-border overflow-hidden bg-slate-50/20">
+    <section id="tech-stack" className="section-shell border-t border-border overflow-hidden bg-white">
       <div className="mx-auto max-w-[1400px] px-5 md:px-8">
         <div data-reveal>
-          <span className="font-mono text-xs text-primary uppercase tracking-[0.25em] font-bold">
-            Our Stack
-          </span>
-          <h2 className="section-title mt-2">Technologies We Use</h2>
+          <h2 className="section-title">Technologies We Use</h2>
           <p className="section-copy">
-            Cutting-edge tools and robust enterprise frameworks powering our products.
+            Cutting-edge tools and frameworks powering our solutions
           </p>
         </div>
       </div>
 
-      <div className="relative mt-12 border-y border-border bg-primary/[0.02] py-8" data-reveal>
+      <div className="relative mt-12 border-y border-border bg-slate-50 py-6" data-reveal>
         <div className="marquee-track gap-10 px-6">
           {marquee.map((tech, index) => (
             <div
@@ -70,7 +67,7 @@ export function TechStackSection() {
               data-testid={index < techStack.length ? `tech-${tech.name.toLowerCase().replace(/\./g, '')}` : undefined}
             >
               <tech.Icon className="h-6 w-6 text-primary" />
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-foreground font-semibold">{tech.name}</span>
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-foreground">{tech.name}</span>
             </div>
           ))}
         </div>
